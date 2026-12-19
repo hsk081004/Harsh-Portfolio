@@ -1,1606 +1,1284 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Harsh Kadikar | AI & Web Developer</title>
+<html lang="en">
 
-		<!-- Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&family=Oswald:wght@400;700&display=swap"
-			rel="stylesheet"
-		/>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Harsh Kadikar | AI &amp; Web Developer</title>
+	<meta name="description"
+		content="Harsh Kadikar: Python, Django, full-stack and AI/ML developer. YuwaGita Portal, License Plate Recognition, EchoHR and more." />
+	<link rel="icon" type="image/svg+xml"
+		href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23DC0000' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial Black, Impact, sans-serif' font-weight='900' font-size='28' letter-spacing='-1'%3EHK%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+<style>
+:root{
+	--red:#DC0000;
+	--red-dark:#B00000;
+	--blk:#080808;
+	--blk2:#111111;
+	--blk3:#181818;
+	--wht:#FFFFFF;
+	--soft:#F5F5F5;
+	--mute:#A1A1A1;
+	--mute-dark:#5A5A5A;
+	--line:rgba(255,255,255,.12);
+	--line-dark:rgba(8,8,8,.14);
+	--disp:'Space Grotesk',system-ui,sans-serif;
+	--sans:'Manrope',system-ui,sans-serif;
+	--pad:clamp(20px,5vw,76px);
+	--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--blk)}
+body{background:var(--blk);color:var(--wht);font:400 16px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+::selection{background:var(--red);color:#fff}
 
-		<!-- Tailwind CSS -->
-		<script src="https://cdn.tailwindcss.com"></script>
+/* subtle tactile grain overlay across viewport */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:88;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
 
-		<!-- GSAP -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+.wrap{padding-inline:var(--pad);max-width:1520px;margin-inline:auto;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.eyebrow .sq{width:7px;height:7px;background:var(--red);display:inline-block;flex:none}
+.eyebrow.dark{color:#3f3f3f}
+.eyebrow.on-red{color:#080808}
+.eyebrow.on-red .sq{background:#080808}
 
-		<!-- Icons -->
-		<link
-			rel="stylesheet"
-			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-		/>
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-.035em;line-height:.96}
+.acc{color:var(--red)}
+.outline-w{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.32)}
+.outline-b{color:transparent;-webkit-text-stroke:1.4px rgba(8,8,8,.25)}
 
-		<script>
-			tailwind.config = {
-				theme: {
-					extend: {
-						colors: {
-							'brand-black': '#050505',
-							'brand-gray': '#121212',
-							'brand-red': '#DC0000', // Racing red inspiration
-							'brand-text-muted': '#888888',
-						},
-						fontFamily: {
-							sans: ['Montserrat', 'sans-serif'],
-							display: ['Oswald', 'sans-serif'],
-						},
-						backgroundImage: {
-							'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-						},
-						animation: {
-							'spin-slow': 'spin 10s linear infinite',
-						},
-					},
-				},
+#prog{position:fixed;inset:0 0 auto 0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:92;pointer-events:none}
+
+/* ================= PRELOADER (Preserved sequence, #DC0000 bg + #000000 text) ================= */
+#pre{position:fixed;inset:0;background:#DC0000;color:#000000;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;--mx:50%;--my:50%;touch-action:none}
+.pre-hdr{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad);z-index:6}
+.pre-brand{font:700 14px var(--disp);letter-spacing:.18em;color:#000000;display:inline-flex;align-items:center;gap:8px}
+.pre-brand i{color:#FFFFFF;font-style:normal}
+.pre-dot-lead{width:7px;height:7px;background:#000000;display:inline-block}
+.pre-bars-wrap{width:112px;height:44px;overflow:hidden;position:relative;opacity:.95}
+.pre-bars{display:flex;align-items:flex-start;gap:14px;width:max-content;animation:preBars 4.5s linear infinite;will-change:transform}
+.pre-bars span{width:4px;height:26px;background:#000000;display:block;flex:none}
+.pre-bars span:nth-child(2n){margin-top:16px}
+.pre-ball{position:absolute;left:22%;top:2px;width:7px;height:7px;border-radius:50%;background:#FFFFFF;animation:preBall 2.4s cubic-bezier(.3,1.18,.63,1.2) infinite;will-change:transform}
+@keyframes preBars{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes preBall{0%,100%{transform:translateY(4px)}50%{transform:translateY(32px)}}
+.pre-mq{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;z-index:2;pointer-events:none;white-space:nowrap}
+.pre-mq-track{display:flex;width:max-content;align-items:center;animation:preMq 24s linear infinite;will-change:transform}
+.pre-mq-track span{font:700 clamp(2.8rem,7.2vw,6.4rem)/1 var(--disp);letter-spacing:-.03em;text-transform:uppercase;color:#000000;padding:0 clamp(24px,3.2vw,48px);display:inline-flex;align-items:center}
+.pre-mq-track b{width:clamp(10px,1.2vw,16px);height:clamp(10px,1.2vw,16px);border-radius:50%;background:#FFFFFF;display:inline-block;flex:none}
+@keyframes preMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pre-pill-stage{position:relative;z-index:4;display:flex;align-items:center;justify-content:center}
+.pre-pill{position:relative;min-width:clamp(276px,31vw,390px);height:clamp(74px,8.5vw,98px);border-radius:9999px;background:#080808;overflow:hidden;box-shadow:0 24px 52px rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;padding:4px;will-change:transform}
+.pre-pill-glow{position:absolute;inset:-40%;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.35),transparent 42%);pointer-events:none;opacity:.88;transition:opacity .35s ease}
+.pre-pill-core{position:relative;z-index:2;width:100%;height:100%;border-radius:9999px;background:#080808;display:flex;align-items:center;justify-content:center;padding:0 clamp(30px,3.6vw,46px);overflow:hidden}
+.pre-portal-bg{position:fixed;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:#080808;transform:scale(0);pointer-events:none;z-index:5;will-change:transform}
+.pre-words{position:relative;width:100%;height:1.6em;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pre-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 clamp(.84rem,1.12vw,1.02rem)/1 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap;will-change:transform,opacity}
+.pre-word em{font-style:normal;color:var(--red)}
+.pre-ch{display:inline-block;will-change:transform,opacity}
+.pre-caret{display:inline-block;width:8px;height:1.05em;background:var(--red);margin-left:8px;flex:none;animation:preBlink .8s steps(1,end) infinite}
+@keyframes preBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.pre-rim{position:absolute;left:18%;right:18%;bottom:0;height:2px;background:#FFFFFF;transform:scaleX(0);transform-origin:left center;z-index:3;opacity:.92}
+.pre-sub{position:absolute;inset:auto 0 28px 0;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#000000;z-index:6}
+
+/* ================= NAVBAR ================= */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:background .35s var(--ease),padding .35s var(--ease),border-color .35s var(--ease);border-bottom:1px solid transparent}
+nav.s{background:rgba(8,8,8,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-block:14px;border-bottom-color:rgba(255,255,255,.1)}
+.logo{font:700 16px/1 var(--disp);letter-spacing:.14em;display:inline-flex;align-items:center;gap:9px;color:#fff}
+.logo .ld{width:8px;height:8px;background:var(--red);display:inline-block;transition:transform .3s var(--ease)}
+.logo:hover .ld{transform:rotate(45deg)}
+.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:30px;align-items:center}
+.links a{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);position:relative;padding:6px 0;transition:color .25s}
+.links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:hover,.links a.on{color:#fff}
+.links a:hover::after,.links a.on::after{transform:scaleX(1);transform-origin:left}
+.links .cv{background:var(--red);color:#fff;padding:11px 20px;border:1px solid var(--red);transition:background .25s,color .25s}
+.links .cv::after{display:none}
+.links .cv:hover{background:#fff;color:#080808;border-color:#fff}
+nav:not(.s) .links .cv{background:#080808;border-color:#080808;color:#fff}
+nav:not(.s) .links .cv:hover{background:#fff;border-color:#fff;color:#080808}
+#mb{display:none;background:var(--red);border:0;color:#fff;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;cursor:pointer}
+#menu{position:fixed;inset:0;z-index:70;background:var(--blk);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:var(--pad);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+#menu.o{visibility:visible;opacity:1}
+#menu a{font:700 clamp(2.8rem,13vw,4.6rem)/1.06 var(--disp);letter-spacing:-.03em;transition:color .25s,padding .25s}
+#menu a:hover{color:var(--red);padding-left:14px}
+#mc{position:absolute;top:22px;right:var(--pad);background:var(--red);border:0;color:#fff;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;cursor:pointer}
+
+/* ================= HERO (Editorial Monolith Poster — Red / White / Black) ================= */
+.hero{
+	min-height:100svh;
+	display:flex;flex-direction:column;justify-content:space-between;
+	padding-block:80px 22px;
+	position:relative;overflow:hidden;
+	background:
+		linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/25% 100%,
+		linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/100% 160px,
+		var(--blk);
+}
+/* Sculptural full-height right red structural band */
+.hero-red-band{
+	position:absolute;top:0;right:0;bottom:0;
+	width:clamp(120px,19vw,290px);
+	background:var(--red);
+	z-index:1;
+	pointer-events:none;
+	display:flex;align-items:center;justify-content:flex-end;
+	padding:28px 18px;
+}
+.hero-red-label{
+	writing-mode:vertical-rl;transform:rotate(180deg);
+	font:700 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;
+	color:#080808;white-space:nowrap;opacity:.88;
+}
+.hero-wm{
+	position:absolute;left:-1.5%;top:10%;
+	font:700 clamp(10rem,24vw,24rem)/.78 var(--disp);
+	letter-spacing:-.06em;
+	color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.055);
+	pointer-events:none;user-select:none;white-space:nowrap;z-index:0;
+}
+.hero-inner{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px}
+
+/* Top technical rail */
+.hero-meta-bar{
+	display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+	border-bottom:1px solid rgba(255,255,255,.14);
+	padding-bottom:14px;
+	font:700 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72);
+}
+.hero-meta-left{display:inline-flex;align-items:center;gap:12px}
+.hero-meta-left b{width:8px;height:8px;background:var(--red);display:inline-block}
+.hero-meta-right{color:#080808;padding-right:12px}
+
+/* Main asymmetric poster stage */
+.hero-stage{
+	display:grid;grid-template-columns:repeat(12,1fr);
+	gap:clamp(20px,3vw,40px);
+	align-items:center;
+	margin-block:auto;
+	padding-block:clamp(8px,1.8vw,22px);
+	position:relative;
+}
+.hero-type{grid-column:1/9;grid-row:1;position:relative;z-index:4}
+.hero-kicker{
+	display:inline-flex;align-items:center;gap:10px;
+	font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
+	color:var(--soft);margin-bottom:18px;
+}
+.hero-kicker i{width:28px;height:2px;background:var(--red);display:inline-block}
+.hero h1{
+	font-family:var(--disp);font-weight:700;
+	font-size:clamp(3.6rem,9.2vw,8.8rem);
+	line-height:.87;letter-spacing:-.05em;
+	text-transform:uppercase;
+	margin:0;
+}
+.hero h1 .ln{display:block;overflow:hidden;padding:0 .05em .05em 0}
+.hero h1 .ln span.ch-wrap{display:inline-block}
+.hero h1 .ch{display:inline-block;will-change:transform,opacity}
+.hero h1 .ln-1{color:#FFFFFF}
+.hero h1 .ln-2{color:var(--red);padding-left:clamp(0px,4.5vw,72px)}
+.hero h1 .ln-2 .dot{color:#FFFFFF}
+
+/* Sculptural layered portrait — NOT a card */
+.hero-visual{
+	grid-column:8/13;grid-row:1;
+	position:relative;z-index:3;
+	display:flex;justify-content:flex-end;align-items:center;
+	padding-right:clamp(8px,2vw,32px);
+}
+.hero-art{
+	position:relative;
+	width:100%;max-width:350px;
+}
+.hero-mat{
+	position:absolute;inset:-14px -14px 14px 14px;
+	background:var(--soft);
+	z-index:0;
+	pointer-events:none;
+}
+.hero-frame{
+	position:relative;z-index:1;
+	aspect-ratio:3/3.65;
+	overflow:hidden;
+	background:#121212;
+	border:1px solid rgba(255,255,255,.22);
+	clip-path:inset(0% 0% 0% 0%);
+	will-change:clip-path;
+}
+.hero-frame img{
+	position:absolute;inset:0;width:100%;height:100%;
+	object-fit:cover;object-position:top center;
+	filter:grayscale(1) contrast(1.08);
+	transition:filter .65s var(--ease),transform .9s var(--ease);
+	will-change:transform;
+}
+.hero-art:hover .hero-frame img{filter:grayscale(0) contrast(1.02);transform:scale(1.045)}
+/* Crisp architectural registration corners */
+.hero-frame::before,.hero-frame::after{
+	content:'';position:absolute;width:22px;height:22px;z-index:3;pointer-events:none;border-color:var(--red);border-style:solid;
+}
+.hero-frame::before{top:12px;left:12px;border-width:2px 0 0 2px}
+.hero-frame::after{bottom:12px;right:12px;border-width:0 2px 2px 0}
+
+/* Crisp off-white architectural nameplate overlapping lower-left seam */
+.hero-plate{
+	position:absolute;left:-28px;bottom:26px;z-index:4;
+	background:var(--soft);color:#080808;
+	padding:13px 18px;
+	border-left:4px solid var(--red);
+	box-shadow:0 16px 36px rgba(0,0,0,.45);
+	min-width:205px;
+}
+.hero-plate strong{display:block;font:700 13px/1.1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#080808}
+.hero-plate span{display:block;font:600 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#4A4A4A;margin-top:4px}
+
+/* Bottom architectural action rail */
+.hero-foot{
+	display:grid;grid-template-columns:repeat(12,1fr);
+	gap:20px;align-items:center;
+	border-top:1px solid rgba(255,255,255,.16);
+	padding-top:16px;
+	position:relative;z-index:4;
+}
+.hero-lead{
+	grid-column:1/6;
+	font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.6;
+	color:#D4D4D4;max-width:480px;margin:0;
+}
+.hero-lead strong{color:#FFFFFF;font-weight:700}
+.cta{grid-column:6/11;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid rgba(255,255,255,.26);color:#fff;cursor:pointer;transition:background .28s var(--ease),border-color .28s var(--ease),color .28s var(--ease)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#fff;border-color:#fff;color:#080808}
+.btn.ghost{background:rgba(8,8,8,.72);color:#fff}
+.btn.ghost:hover{border-color:var(--red);background:rgba(220,0,0,.16)}
+.btn.dark-solid{background:#080808;border-color:#080808;color:#fff}
+.btn.dark-solid:hover{background:var(--red);border-color:var(--red)}
+.hero-flag-link{
+	font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+	color:#FFFFFF;border-bottom:1.5px solid var(--red);padding-bottom:4px;
+	transition:color .25s;white-space:nowrap;
+}
+.hero-flag-link:hover{color:var(--red)}
+.scroll-cue{
+	grid-column:11/13;justify-self:end;
+	display:inline-flex;align-items:center;gap:10px;
+	font:700 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#080808;
+}
+.scroll-cue i{width:28px;height:1.5px;background:#080808;display:inline-block}
+
+/* ================= FULL-RED TECH MARQUEE ================= */
+.stk{padding:clamp(34px,5vw,56px) 0;background:var(--red);color:#080808;overflow:hidden;position:relative}
+.stk-hdr{display:flex;justify-content:space-between;align-items:center;padding-inline:var(--pad);max-width:1520px;margin:0 auto 24px}
+.stk-hdr span{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#080808}
+.stk-mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.row{display:flex;width:max-content;animation:mv 40s linear infinite;will-change:transform}
+.row.r{animation-direction:reverse;animation-duration:48s;margin-top:12px}
+.stk:hover .row{animation-play-state:paused}
+.row span{display:flex;align-items:center;gap:14px;padding:14px 24px;margin-right:12px;background:#080808;color:#FFFFFF;border:1px solid rgba(255,255,255,.1);font:600 clamp(1.05rem,1.8vw,1.35rem)/1 var(--disp);letter-spacing:-.01em;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
+.row span svg{width:1.35em;height:1.35em;flex:none;transition:transform .35s var(--ease)}
+.row span:hover{background:#FFFFFF;color:#080808;transform:translateY(-2px)}
+.row span:hover svg{transform:scale(1.15) rotate(-6deg)}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+/* ================= ABOUT SECTION (HIGH-CONTRAST WHITE EDITORIAL) ================= */
+#about{background:var(--soft);color:var(--blk);padding-block:clamp(84px,11vw,148px);position:relative;overflow:hidden}
+.sec-bg-num{position:absolute;top:24px;right:var(--pad);font:700 clamp(8rem,20vw,20rem)/.8 var(--disp);letter-spacing:-.06em;pointer-events:none;user-select:none}
+#about .sec-bg-num{color:rgba(8,8,8,.045)}
+.about-top{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,4vw,56px);align-items:end;border-bottom:1px solid var(--line-dark);padding-bottom:36px;margin-bottom:56px}
+.about-top .l{grid-column:1/8}
+.about-top .r{grid-column:9/13;font-size:15px;color:var(--mute-dark);line-height:1.7}
+#about h2{font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:1.02;letter-spacing:-.035em;margin-top:16px}
+#about h2 .red{color:var(--red)}
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about-img-col{grid-column:1/5;position:relative}
+.pt{position:relative;aspect-ratio:4/4.8;background:#111;overflow:hidden;border:1px solid rgba(8,8,8,.12)}
+.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .7s,transform .8s var(--ease)}
+.pt:hover img{filter:none;transform:scale(1.03)}
+.pt::after{content:'';position:absolute;right:0;bottom:0;width:54px;height:54px;border:solid var(--red);border-width:0 4px 4px 0}
+.pt-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--blk);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pt-bar b{color:var(--red)}
+
+.about-body{grid-column:6/13;display:flex;flex-direction:column;gap:34px}
+.about-copy{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:#2E2E2E;font-size:16px;line-height:1.75}
+.about-copy p strong{color:#080808;font-weight:700}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pillar{background:#FFFFFF;border:1px solid var(--line-dark);padding:22px;position:relative;transition:border-color .3s,transform .3s var(--ease)}
+.pillar::before{content:'';position:absolute;inset:0 auto auto 0;height:3px;width:0;background:var(--red);transition:width .4s var(--ease)}
+.pillar:hover{border-color:var(--red);transform:translateY(-4px)}
+.pillar:hover::before{width:100%}
+.pillar span{display:block;font:700 11px/1 var(--disp);color:var(--red);letter-spacing:.18em;margin-bottom:14px}
+.pillar h4{font-size:19px;margin-bottom:8px;color:#080808;letter-spacing:-.02em}
+.pillar p{font-size:13.5px;color:#5A5A5A;line-height:1.6}
+
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--blk);color:#fff;border-left:4px solid var(--red)}
+.about-stats>div{padding:26px 28px;border-right:1px solid rgba(255,255,255,.1)}
+.about-stats>div:last-child{border-right:0}
+.about-stats b{display:block;font:700 clamp(2rem,3.4vw,3.1rem)/1 var(--disp);color:#fff;margin-bottom:8px;letter-spacing:-.03em}
+.about-stats b em{font-style:normal;color:var(--red)}
+.about-stats span{font:600 11px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* ================= SKILLS SECTION (RICH BLACK TECHNICAL MATRIX) ================= */
+#skills{background:var(--blk);color:#fff;padding-block:clamp(84px,11vw,148px);position:relative;overflow:hidden;
+background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:96px 96px}
+#skills .sec-bg-num{color:rgba(255,255,255,.03)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:34px;margin-bottom:54px}
+.sec-head .l{grid-column:1/9}
+.sec-head .r{grid-column:9/13;font-size:15px;color:var(--mute);line-height:1.7}
+.sec-head h2{font-size:clamp(2.5rem,6vw,5.4rem);margin-top:14px}
+.sec-head.dark{border-bottom-color:var(--line-dark)}
+.sec-head.dark .r{color:var(--mute-dark)}
+
+.skill-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk-box{background:var(--blk2);border:1px solid rgba(255,255,255,.11);padding:28px;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:240px;transition:border-color .35s,transform .35s var(--ease)}
+.sk-box::after{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.sk-box:hover{border-color:rgba(220,0,0,.6);transform:translateY(-4px)}
+.sk-box:hover::after{transform:scaleX(1)}
+.sk-box.wide{grid-column:span 2;background:linear-gradient(135deg,#141414 0%,#0E0E0E 70%,rgba(220,0,0,.1) 100%)}
+.sk-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.sk-num{font:700 2.3rem/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28)}
+.sk-cat{font:700 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);padding:6px 10px;border:1px solid rgba(220,0,0,.4)}
+.sk-box h3{font-size:clamp(1.45rem,2.1vw,1.85rem);margin-bottom:10px;letter-spacing:-.025em}
+.sk-desc{font-size:13.5px;color:var(--mute);margin-bottom:22px;line-height:1.6}
+.sk-tags{display:flex;flex-wrap:wrap;gap:8px}
+.sk-tags span{padding:7px 13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font:600 12px/1 var(--sans);color:#EAEAEA;transition:background .25s,border-color .25s,color .25s}
+.sk-tags span:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ================= PROJECTS SECTION (WHITE ARCHIVE + BLACK/RED FLAGSHIP) ================= */
+#projects{background:var(--wht);color:var(--blk);padding-block:clamp(84px,11vw,148px);position:relative;overflow:hidden}
+#projects .sec-bg-num{color:rgba(8,8,8,.04)}
+
+/* Flagship Panel — Monumental Black & Red Case Study */
+.flagship{
+	background:var(--blk);color:#fff;
+	padding:clamp(24px,4vw,52px);
+	border:1px solid #080808;
+	border-top:5px solid var(--red);
+	margin-bottom:clamp(56px,8vw,96px);
+	position:relative;overflow:hidden;
+}
+.flagship::before{content:'01';position:absolute;right:24px;top:-22px;font:700 clamp(7rem,16vw,14rem)/.85 var(--disp);color:rgba(255,255,255,.035);pointer-events:none;user-select:none}
+.fl-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px;position:relative;z-index:2}
+.fl-badges{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge-red{background:var(--red);color:#fff;padding:7px 14px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.badge-line{border:1px solid rgba(255,255,255,.25);color:#F5F5F5;padding:7px 14px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.fl-meta{font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.fl-meta b{color:var(--red)}
+
+.fl-media{margin-bottom:34px;position:relative;z-index:2}
+.media{position:relative;aspect-ratio:16/9;background:#141414;overflow:hidden;border:1px solid rgba(8,8,8,.14)}
+.flagship .media{aspect-ratio:16/9;border:1px solid rgba(255,255,255,.16)}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease,transform 1s var(--ease)}
+.media img.on{opacity:1}
+.proj:hover .media img.on,.flagship:hover .media img.on{transform:scale(1.035)}
+.media-tag{position:absolute;top:14px;left:14px;z-index:12;background:rgba(8,8,8,.84);color:#fff;padding:6px 12px;font:700 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;border-left:2px solid var(--red)}
+
+.fl-body{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,4vw,52px);align-items:start;position:relative;z-index:2}
+.fl-info{grid-column:1/7}
+.fl-info h3{font-size:clamp(2.4rem,4.8vw,4.3rem);line-height:.98;margin-bottom:16px;color:#fff}
+.fl-info p{color:#D4D4D4;font-size:16px;line-height:1.72;margin-bottom:24px}
+.fl-tech{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.fl-tech span{padding:7px 13px;background:#151515;border:1px solid rgba(255,255,255,.18);font:600 12px/1 var(--sans);color:#fff}
+.fl-caps{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cap{background:#121212;border:1px solid rgba(255,255,255,.1);padding:18px;transition:border-color .25s}
+.cap:hover{border-color:var(--red)}
+.cap b{display:block;font:700 10px/1 var(--disp);color:var(--red);letter-spacing:.18em;margin-bottom:8px}
+.cap strong{display:block;font:700 15px/1.25 var(--disp);color:#fff;margin-bottom:4px}
+.cap span{font-size:12.5px;color:#A1A1A1;line-height:1.45;display:block}
+
+/* Secondary Editorial Project Rows (02–05) */
+.proj-list{display:flex;flex-direction:column}
+.proj{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(42px,6vw,78px);border-top:1px solid var(--line-dark);position:relative}
+.proj:last-child{border-bottom:1px solid var(--line-dark)}
+.proj .pm{grid-column:1/8}
+.proj .pc{grid-column:8/13}
+.proj.alt .pm{grid-column:6/13;order:2}
+.proj.alt .pc{grid-column:1/6;order:1}
+.proj-num{font:700 clamp(3.2rem,5.5vw,5rem)/.88 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(8,8,8,.22);display:block;margin-bottom:12px;transition:color .3s,-webkit-text-stroke-color .3s}
+.proj:hover .proj-num{color:var(--red);-webkit-text-stroke-color:var(--red)}
+.proj-cat{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.pc h3{font-size:clamp(1.9rem,3vw,2.75rem);line-height:1.05;margin-bottom:16px;color:#080808;transition:color .3s}
+.proj:hover h3{color:var(--red)}
+.pc p{color:#4A4A4A;font-size:15.5px;line-height:1.7;margin-bottom:22px}
+.p-tech{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.p-tech span{padding:6px 12px;background:var(--soft);border:1px solid rgba(8,8,8,.14);font:600 11.5px/1 var(--sans);color:#111}
+.p-lk{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;background:#080808;color:#fff;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,gap .25s}
+.p-lk:hover{background:var(--red);gap:14px}
+
+/* ================= RECOGNITIONS (FULL SIGNATURE RED BAND) ================= */
+#recognitions{background:var(--red);color:#080808;padding-block:clamp(76px,10vw,124px);position:relative;overflow:hidden}
+.rec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,5vw,68px);align-items:center}
+.rec-left{grid-column:1/7}
+.rec-left h2{font-size:clamp(2.5rem,5.5vw,4.8rem);color:#FFFFFF;margin:14px 0 36px;letter-spacing:-.035em}
+.rec-card{background:#080808;color:#fff;padding:26px 28px;margin-bottom:16px;border-left:5px solid #FFFFFF;transition:transform .3s var(--ease)}
+.rec-card:hover{transform:translateX(8px)}
+.rec-card.alt{background:#FFFFFF;color:#080808;border-left-color:#080808}
+.rec-card .rk{font:700 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:10px}
+.rec-card h4{font-size:clamp(1.35rem,2vw,1.7rem);margin-bottom:8px;letter-spacing:-.02em}
+.rec-card p{font-size:14px;opacity:.82;line-height:1.6}
+.rec-right{grid-column:7/13}
+.cert-frame{background:#080808;padding:14px;border:1px solid rgba(255,255,255,.3);position:relative}
+.cert{aspect-ratio:7/5;overflow:hidden;background:#000}
+.cert img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s var(--ease)}
+.cert-frame:hover img{filter:none;transform:scale(1.03)}
+.cert-cap{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 2px;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.cert-cap b{color:var(--red)}
+
+/* ================= CONTACT & FOOTER (DEEP OBSIDIAN FINALE) ================= */
+#contact{background:var(--blk);color:#fff;padding-block:clamp(92px,12vw,156px) 38px;position:relative;overflow:hidden;
+background-image:radial-gradient(ellipse 68% 48% at 50% 100%,rgba(220,0,0,.2),transparent 72%)}
+.ct-head{max-width:1100px;margin-bottom:52px}
+#contact h2{font-size:clamp(3.2rem,9.5vw,8.8rem);line-height:.92;letter-spacing:-.045em;margin:18px 0 28px}
+#contact h2 .red{color:var(--red)}
+.ct-sub{font-size:clamp(1.02rem,1.4vw,1.2rem);color:#C4C4C4;max-width:560px;line-height:1.65}
+
+.mail-strip{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--blk2);border:1px solid rgba(255,255,255,.14);border-left:5px solid var(--red);padding:28px clamp(20px,3vw,40px);margin-bottom:36px}
+.mail-strip .addr{font:700 clamp(1.2rem,2.7vw,2.3rem)/1.1 var(--disp);color:#fff;word-break:break-word}
+.mail-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.soc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:84px}
+.soc-row{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;background:var(--blk2);border:1px solid rgba(255,255,255,.11);transition:background .28s,border-color .28s,transform .28s var(--ease)}
+.soc-row:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px)}
+.soc-row span{display:block;font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;transition:color .28s}
+.soc-row strong{font:700 22px/1 var(--disp);color:#fff}
+.soc-row i{font-style:normal;font:700 22px/1 var(--disp);color:var(--red);transition:color .28s,transform .28s var(--ease)}
+.soc-row:hover span{color:rgba(255,255,255,.85)}
+.soc-row:hover i{color:#fff;transform:translate(3px,-3px)}
+
+footer{border-top:1px solid rgba(255,255,255,.14);padding-top:34px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;font-size:13px;color:var(--mute)}
+footer .f-brand{font:700 20px/1 var(--disp);color:#fff;letter-spacing:.12em;margin-bottom:10px;display:inline-flex;align-items:center;gap:8px}
+footer .f-brand i{color:var(--red);font-style:normal}
+footer h5{font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+footer ul a:hover{color:#fff}
+.f-bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding:20px 136px 4px 0;margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+
+/* resume fab */
+.fab{position:fixed;right:22px;bottom:22px;z-index:55;background:var(--red);color:#fff;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:14px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 28px rgba(220,0,0,.35);transition:background .25s,color .25s,transform .3s var(--ease),opacity .3s var(--ease)}
+.fab:hover{background:#fff;color:#080808;transform:translateY(-3px)}
+nav:not(.s) ~ .fab{opacity:0;pointer-events:none;transform:translateY(14px)}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:95;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .25s}
+#cur.h{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(220,0,0,.16)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1024px){
+	.hero-red-band{width:14px;padding:0}
+	.hero-red-label{display:none}
+	.hero-type,.hero-visual{grid-column:1/13;grid-row:auto}
+	.hero-visual{justify-content:flex-start;margin-top:20px;padding-right:0}
+	.hero-art{max-width:350px}
+	.hero-plate{left:12px;bottom:14px}
+	.hero-lead,.cta,.scroll-cue{grid-column:1/-1;justify-self:start}
+	.hero-meta-right,.scroll-cue{color:#FFFFFF}
+	.scroll-cue i{background:var(--red)}
+	.about-top .l,.about-top .r,.about-img-col,.about-body{grid-column:1/-1}
+	.about-img-col{max-width:420px}
+	.skill-matrix{grid-template-columns:repeat(2,1fr)}
+	.sk-box.wide{grid-column:span 2}
+	.fl-info,.fl-caps{grid-column:1/-1}
+	.rec-left,.rec-right{grid-column:1/-1}
+}
+@media(max-width:768px){
+	.pre-hdr{padding:18px var(--pad)}
+	.pre-bars-wrap{width:76px;height:36px}
+	.pre-bars{gap:10px}
+	.pre-bars span{width:3px;height:20px}
+	.pre-bars span:nth-child(2n){margin-top:13px}
+	.pre-pill{min-width:280px;height:70px}
+	.pre-pill-core{padding:0 28px}
+	.pre-word{font-size:.76rem;letter-spacing:.18em}
+	.pre-sub{font-size:10px;bottom:20px}
+	.links{display:none}#mb{display:block}
+	.hero{padding-top:88px;padding-bottom:32px}
+	.hero-red-band{width:10px;height:auto;top:0;left:auto;right:0;bottom:0;padding:0}
+	.hero-red-label{display:none}
+	.hero h1{font-size:clamp(3.15rem,14.5vw,4.9rem);line-height:.9}
+	.hero h1 .ln-2{padding-left:0}
+	.hero-meta-bar{font-size:9.5px;letter-spacing:.12em;line-height:1.45;padding-bottom:12px}
+	.hero-meta-right{color:#FFFFFF;display:none}
+	.hero-art{max-width:285px;margin-inline:auto}
+	.hero-frame{aspect-ratio:4/4.2}
+	.hero-visual{justify-content:center;margin-top:12px;padding-right:0}
+	.hero-mat{inset:-10px -10px 10px 10px}
+	.hero-plate{left:-6px;bottom:14px;padding:10px 14px;min-width:180px}
+	.hero-foot{border-top-color:rgba(255,255,255,.16);padding-bottom:24px}
+	.hero-lead{color:#D4D4D4}
+	.hero-flag-link{color:#FFFFFF;border-bottom-color:var(--red)}
+	.scroll-cue{color:#FFFFFF}
+	.scroll-cue i{background:var(--red)}
+	.about-copy,.pillars,.about-stats,.skill-matrix,.fl-caps,.soc-grid,footer{grid-template-columns:1fr}
+	.sk-box.wide{grid-column:span 1}
+	.about-stats>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
+	.about-stats>div:last-child{border-bottom:0}
+	.sec-head .l,.sec-head .r{grid-column:1/-1}
+	.proj .pm,.proj .pc,.proj.alt .pm,.proj.alt .pc{grid-column:1/-1;order:0}
+	.proj .pm{order:1}.proj .pc{order:2}
+	.f-bottom{padding:20px 0 64px}
+	.fab{right:14px;bottom:14px;padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce){.row,.pre-bars,.pre-ball,.pre-mq-track,.pre-caret{animation:none!important}*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="pre" aria-hidden="true">
+	<div class="pre-hdr">
+		<span class="pre-brand"><span class="pre-dot-lead"></span><span>ER<i>.</i>HARSH</span></span>
+		<div class="pre-bars-wrap">
+			<div class="pre-ball"></div>
+			<div class="pre-bars">
+				<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+				<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+			</div>
+		</div>
+	</div>
+	<div class="pre-mq">
+		<div class="pre-mq-track">
+			<span>Python &amp; AI</span><b></b><span>Full Stack Developer</span><b></b><span>Computer Vision</span><b></b><span>Interactive Web</span><b></b>
+			<span>Python &amp; AI</span><b></b><span>Full Stack Developer</span><b></b><span>Computer Vision</span><b></b><span>Interactive Web</span><b></b>
+		</div>
+	</div>
+	<div class="pre-portal-bg"></div>
+	<div class="pre-pill-stage">
+		<div class="pre-pill">
+			<div class="pre-pill-glow"></div>
+			<div class="pre-pill-core">
+				<div class="pre-words">
+					<div class="pre-word pre-w1" data-split="true">Initializing</div>
+					<div class="pre-word pre-w2">ER<em>.</em>HARSH</div>
+					<div class="pre-word pre-w3" data-split="true">Welcome<span class="pre-caret"></span></div>
+				</div>
+			</div>
+			<div class="pre-rim"></div>
+		</div>
+	</div>
+	<div class="pre-sub">
+		<span>Harsh Kadikar</span>
+		<span>Portfolio &mdash; <span class="py">2026</span></span>
+	</div>
+</div>
+<div id="cur" aria-hidden="true"></div>
+
+<nav id="nav">
+	<a href="#top" class="logo" aria-label="ER.HARSH home"><span class="ld"></span><span>ER<i>.</i>HARSH</span></a>
+	<div class="links">
+		<a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#recognitions">Awards</a><a href="#contact">Contact</a>
+		<a href="Harsh%20Kadikar%20Resume.pdf" target="_blank" rel="noopener" class="cv mag">Resume &#8599;</a>
+	</div>
+	<button id="mb" aria-label="Open menu" aria-expanded="false">Menu</button>
+</nav>
+<div id="menu" role="dialog" aria-label="Menu">
+	<button id="mc">Close</button>
+	<a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#recognitions">Recognitions</a><a href="#contact">Contact</a>
+	<a href="Harsh%20Kadikar%20Resume.pdf" target="_blank" rel="noopener" style="margin-top:24px;font-size:1.3rem;color:var(--red)">Resume &rarr;</a>
+</div>
+<a class="fab" href="Harsh%20Kadikar%20Resume.pdf" download aria-label="Download resume">Resume &darr;</a>
+
+<header class="hero" id="top">
+	<div class="hero-wm" aria-hidden="true">HK</div>
+	<div class="hero-red-band" aria-hidden="true">
+		<span class="hero-red-label">AI &middot; Computer Vision &middot; Full-Stack</span>
+	</div>
+	<div class="wrap hero-inner" style="width:100%">
+		<div class="hero-meta-bar hs">
+			<span class="hero-meta-left"><b></b> Portfolio &mdash; 2026 &nbsp;/&nbsp; B.E. Information Technology</span>
+			<span class="hero-meta-right">SSIP'23 Finalist</span>
+		</div>
+
+		<div class="hero-stage">
+			<div class="hero-type">
+				<span class="hero-kicker hs"><i></i> Full-Stack &amp; AI Developer</span>
+				<h1 aria-label="Harsh Kadikar">
+					<span class="ln ln-1" data-hero-split="true">Harsh</span>
+					<span class="ln ln-2" data-hero-split="true">Kadikar<span class="dot">.</span></span>
+				</h1>
+			</div>
+
+			<div class="hero-visual">
+				<div class="hero-art">
+					<div class="hero-mat" aria-hidden="true"></div>
+					<div class="hero-frame">
+						<img src="myself2.jpeg" alt="Harsh Kadikar" />
+					</div>
+					<div class="hero-plate">
+						<strong>ER.HARSH</strong>
+						<span>Python &middot; Django &middot; YOLOv8</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="hero-foot hs">
+			<p class="hero-lead">Building <strong>production Django platforms</strong> and <strong>real-time AI/ML systems</strong>&mdash;from multi-college portals to computer-vision pipelines.</p>
+			<div class="cta">
+				<a href="#projects" class="btn red mag">Explore Work &darr;</a>
+				<a href="#contact" class="btn ghost mag">Get in Touch</a>
+				<a href="#projects" class="hero-flag-link">01 YuwaGita Portal &#8599;</a>
+			</div>
+			<span class="scroll-cue"><i></i> Scroll</span>
+		</div>
+	</div>
+</header>
+
+<div class="stk" aria-label="Tech stack">
+	<div class="stk-hdr"><span>Core Technology Stack</span><span>Python &middot; Django &middot; AI/ML &middot; Web</span></div>
+	<div class="stk-mask">
+		<div class="row"><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#3776AB"
+									d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088" />
+							</svg>Python</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#44B78B"
+									d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z" />
+							</svg>Django</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#4169E1"
+									d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z" />
+							</svg>PostgreSQL</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#6172FF"
+									d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z" />
+							</svg>Docker</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#F7DF1E"
+									d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" />
+							</svg>JavaScript</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#61DAFB"
+									d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" />
+							</svg>React</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#3BABC3"
+									d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z" />
+							</svg>Flask</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#06B6D4"
+									d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" />
+							</svg>Tailwind CSS</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#5FA04E"
+									d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z" />
+							</svg>Node.js</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#0F80CC"
+									d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z" />
+							</svg>SQLite</span></div>
+					<div class="row r"><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#9AA7FF"
+									d="m12.736 7.341-.002 2.897c.012 3.953-3.188 7.177-7.098 7.171-1.553-.003-2.967-.48-4.112-1.313 2.056 3.725 5.999 6.24 10.48 6.245 6.511-.003 11.891-5.343 11.992-11.91l-.002-.027c.006-.151 0-2.951.006-3.075-.01-3.116-2.538-5.677-5.63-5.67-3.105-.006-5.645 2.54-5.634 5.683zM5.629 4.573C2.525 4.573 0 7.118 0 10.246s2.525 5.673 5.63 5.673c3.103 0 5.629-2.545 5.629-5.673s-2.526-5.673-5.63-5.673" />
+							</svg>YOLOv8</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#5C3EE8"
+									d="M11.8992.8525C8.735.8525 6.17 3.4175 6.17 6.5817c0 2.102 1.1321 3.9398 2.8198 4.9366l1.6412-2.7849c.0411-.0699.0176-.1593-.0495-.2048-.6233-.4227-1.0328-1.137-1.0328-1.947 0-1.298 1.0524-2.3504 2.3505-2.3504 1.2981 0 2.3505 1.0524 2.3505 2.3505 0 .8098-.4095 1.5242-1.0328 1.947-.0671.0454-.0907.1348-.0495.2047l1.6414 2.785c1.6878-.9969 2.8199-2.8346 2.8199-4.9367 0-3.1642-2.5653-5.7292-5.7295-5.7292zm-6.17 10.8366C2.565 11.6891 0 14.2541 0 17.4183c0 3.1642 2.565 5.7292 5.7292 5.7292 3.1798 0 5.8074-2.6995 5.7275-5.8762H8.2313c-.0847 0-.1513.0717-.1519.1564-.0082 1.266-1.0644 2.3411-2.3502 2.3411-1.2981 0-2.3505-1.0524-2.3505-2.3505 0-1.2982 1.0524-2.3505 2.3505-2.3505.34 0 .663.0724.9547.2022.0713.0318.1566.0077.1962-.0595l1.6464-2.7935c-.8273-.4636-1.7815-.7279-2.7973-.7279zm15.4424.7614l-1.6366 2.7878c-.041.07-.0172.1594.05.2048.624.4217 1.0348 1.1354 1.0363 1.9452.0022 1.298-1.0483 2.352-2.3465 2.3542-1.298.0023-2.3523-1.0482-2.3545-2.3462-.0015-.8098.4068-1.5248 1.0294-1.9486.067-.0457.0905-.1353.0492-.2051l-1.6464-2.7818c-1.6859.9998-2.8146 2.8394-2.811 4.9415.0056 3.1641 2.575 5.7248 5.7393 5.7192 3.1641-.0054 5.7246-2.575 5.7192-5.7392-.0037-2.1022-1.139-3.938-2.8284-4.9318z" />
+							</svg>OpenCV</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"
+									fill="none" stroke="#DC0000" stroke-width="1.8" stroke-linecap="round" />
+							</svg>OCR</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#F7931E"
+									d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088a9.74 9.74 0 0 0 .584-.643c.043-.292.205-.66.489-1.106a1.848 1.848 0 0 1-.537.176c-.144.265-.37.55-.676.855-.354.335-.607.554-.76.656a.795.795 0 0 1-.437.152c-.35 0-.514-.308-.494-.924-.22.316-.425.549-.612.7a.914.914 0 0 1-.578.224c-.194 0-.36-.09-.496-.273a1.03 1.03 0 0 1-.193-.507 4.016 4.016 0 0 1-.726.583c-.224.132-.47.197-.74.197-.3 0-.543-.096-.727-.288a.978.978 0 0 1-.257-.524v.004c-.3.276-.564.48-.79.611a1.295 1.295 0 0 1-.649.197.693.693 0 0 1-.571-.275c-.145-.183-.218-.43-.218-.739 0-.464.101-1.02.302-1.67.201-.65.445-1.25.733-1.797l.842-.312a.21.21 0 0 1 .06-.013c.063 0 .116.047.157.14.04.095.061.221.061.38 0 .451-.104.888-.312 1.31-.207.422-.532.873-.974 1.352-.018.23-.027.388-.027.474 0 .193.036.345.106.458.071.113.165.169.282.169a.71.71 0 0 0 .382-.13c.132-.084.333-.26.602-.523.028-.418.187-.798.482-1.142.324-.38.685-.569 1.08-.569.206 0 .37.054.494.16a.524.524 0 0 1 .186.417c0 .458-.486.829-1.459 1.114.088.43.32.646.693.646a.807.807 0 0 0 .417-.117c.129-.076.321-.243.575-.497.032-.252.118-.495.259-.728.182-.3.416-.544.701-.73.285-.185.537-.278.756-.278.276 0 .47.127.58.381l.677-.374h.186l-.292.971c-.15.488-.226.823-.226 1.004 0 .19.067.285.202.285.086 0 .181-.045.285-.137.104-.092.25-.232.437-.42v.001c.143-.155.274-.32.392-.494-.19-.084-.285-.21-.285-.375 0-.17.058-.352.174-.545.116-.194.275-.29.479-.29.172 0 .258.088.258.265 0 .139-.05.338-.149.596.367-.04.687-.32.961-.842l.228-.01c1.059-2.438.828-5.075-.83-6.732-1.019-1.02-2.408-1.5-3.895-1.471zm4.725 8.203a8.938 8.938 0 0 1-1.333 2.151 1.09 1.09 0 0 0-.012.147c0 .168.047.309.14.423.092.113.206.17.34.17.296 0 .714-.264 1.254-.787-.001.04-.003.08-.003.121 0 .146.012.368.036.666l.733-.172c0-.2.003-.357.01-.474.01-.157.033-.33.066-.517.02-.11.07-.216.152-.315l.186-.216a5.276 5.276 0 0 1 .378-.397c.062-.055.116-.099.162-.13a.26.26 0 0 1 .123-.046c.055 0 .083.035.083.106 0 .07-.052.236-.156.497-.194.486-.292.848-.292 1.084 0 .175.046.314.136.418a.45.45 0 0 0 .358.155c.365 0 .803-.269 1.313-.808v-.381c-.361.426-.623.64-.784.64-.109 0-.163-.067-.163-.2 0-.1.065-.316.195-.65.19-.486.285-.836.285-1.048a.464.464 0 0 0-.112-.319.36.36 0 0 0-.282-.127c-.165 0-.354.077-.567.233-.213.156-.5.436-.863.84.053-.262.165-.622.335-1.08l-.809.156a6.54 6.54 0 0 0-.399 1.074c-.04.156-.07.316-.092.48a7.447 7.447 0 0 1-.49.45.38.38 0 0 1-.229.08.208.208 0 0 1-.174-.082.352.352 0 0 1-.064-.222c0-.1.019-.214.056-.343.038-.13.12-.373.249-.731l.308-.849zm-17.21-2.927c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486zm12.285.358h.166v.21H15.4zm.427 0h.166v.865l.46-.455h.195l-.364.362.428.684h-.198l-.357-.575-.164.166v.41h-.166zm1.016 0h.166v.21h-.166zm.481.122h.166v.288h.172v.135h-.172v.717c0 .037.006.062.02.075.012.013.037.02.074.02a.23.23 0 0 0 .078-.01v.141a.802.802 0 0 1-.136.014.23.23 0 0 1-.15-.043.15.15 0 0 1-.052-.123v-.79h-.141v-.136h.141zm-3.562.258c.081 0 .15.012.207.038.057.024.1.061.13.11s.045.106.045.173h-.176c-.006-.111-.075-.167-.208-.167a.285.285 0 0 0-.164.041.134.134 0 0 0-.06.117c0 .035.015.065.045.088.03.024.08.044.15.06l.16.039a.47.47 0 0 1 .224.105c.047.046.07.108.07.186a.3.3 0 0 1-.052.175.327.327 0 0 1-.152.116.585.585 0 0 1-.226.041c-.136 0-.24-.03-.309-.088-.069-.059-.105-.149-.109-.269h.176c.004.037.01.065.017.084a.166.166 0 0 0 .034.054c.044.043.112.065.204.065a.31.31 0 0 0 .177-.045.139.139 0 0 0 .067-.119.116.116 0 0 0-.038-.09.287.287 0 0 0-.124-.055l-.156-.038a1.248 1.248 0 0 1-.159-.05.359.359 0 0 1-.098-.061.22.22 0 0 1-.058-.083.32.32 0 0 1-.016-.108c0-.096.036-.174.109-.232a.45.45 0 0 1 .29-.087zm1.035 0a.46.46 0 0 1 .202.043.351.351 0 0 1 .187.212.577.577 0 0 1 .023.126h-.168a.256.256 0 0 0-.078-.168.242.242 0 0 0-.17-.06.248.248 0 0 0-.155.05.306.306 0 0 0-.1.144.662.662 0 0 0-.034.224.58.58 0 0 0 .035.214.299.299 0 0 0 .101.135.261.261 0 0 0 .157.048c.142 0 .227-.084.256-.252h.167a.519.519 0 0 1-.065.22.35.35 0 0 1-.146.138.464.464 0 0 1-.216.048.448.448 0 0 1-.246-.066.441.441 0 0 1-.161-.192.703.703 0 0 1-.057-.293c0-.085.01-.163.032-.233a.522.522 0 0 1 .095-.182.403.403 0 0 1 .15-.117.453.453 0 0 1 .191-.04zm.603.03h.166v1.046H15.4zm1.443 0h.166v1.046h-.166zm-5.05.618c-.08 0-.2.204-.356.611-.155.407-.308.977-.459 1.71.281-.312.509-.662.683-1.05.175-.387.262-.72.262-.999a.455.455 0 0 0-.036-.197c-.025-.05-.056-.075-.093-.075zm4.662 1.797c-.221 0-.431.188-.629.563-.197.376-.296.722-.296 1.038 0 .12.029.216.088.29a.273.273 0 0 0 .223.111c.221 0 .43-.188.625-.565.196-.377.294-.725.294-1.043a.457.457 0 0 0-.083-.29.269.269 0 0 0-.222-.104zm-2.848.007c-.146 0-.285.11-.417.333-.133.222-.2.51-.2.866.566-.159.849-.452.849-.881 0-.212-.077-.318-.232-.318Z" />
+							</svg>scikit-learn</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#4DABCF"
+									d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z" />
+							</svg>NumPy</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#E70488"
+									d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z" />
+							</svg>Pandas</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#FF4B4B"
+									d="M16.673 11.32l6.862-3.618c.233-.136.554.12.442.387L20.463 17.1zm-8.556-.229l3.473-5.187c.203-.328.578-.316.793-.028l7.886 11.75zm-3.375 7.25c-.28 0-.835-.284-.993-.716l-3.72-9.46c-.118-.331.139-.614.48-.464l19.474 10.306c-.149.147-.453.337-.72.334z" />
+							</svg>Streamlit</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#88CE02"
+									d="M17.21 0c-.545.003-1.084.134-1.256.367-.11.165-.192 1.196-.11 1.718 0 0 .032.345.09.614a14.6 14.6 0 0 1-.02.182 7.024 7.024 0 0 1-.097.605c-.01.056-.207.095-.425.152a2.495 2.495 0 0 0-.138-.042c-.234-.069-.385.123-.618.26-.069-.04-.371-.178-.536-.082-.165.096-.275.193-.44.261-.082-.041-.302-.041-.48.028a1.27 1.27 0 0 0-.483.278c-2.314.58-4.813 1.635-5.012 1.741-1.017.522-2.679 1.415-3.434 2.033-1.291 1.071-2.06 2.322-2.363 3.242-.385 1.14-.275 1.827.096 1.387.298-.366 1.632-1.454 2.475-1.999l-.002.007a3.219 3.219 0 0 1 .44-.26l.233-.124.505-.323c.602.552.803 1.433.937 2.63.22 1.841 1.704 2.693 3.434 2.72 1.8.028 2.446.399 3.119 1.305.153.201.318.307.47.368a1.954 1.954 0 0 0-.16.405c-.075.17-.125.38-.157.608a.157.157 0 0 0-.03.075c-.068.536-.055 1.8-.068 2.473-.014.673-.028.77-.083.866-.055.11-.11.178-.178.467-.069.302-.193.384-.316.631-.206.385-.165.81.041 1.003.206.192.77.481 1.538.385.77-.096.88-.151.756-.893-.014-.11-.192-.605-.137-.797.082-.206-.096-.563-.055-.577.041-.014.096-.288.096-.426 0-.137-.014-.796.137-1.14.062-.14.193-.46.326-.785.442-.723.459-1.161.48-1.41.03-.202.046-.46.018-.744.055-.083.289-.275.316-.646 0 0 .644-.337 1.102-1.148.16.557.31.91.286 1.272-.499.39-.684.678-.76.959-.048-.02-.076-.037-.11-.04h-.027a.437.437 0 0 0-.106.029c-.192.068-.041 1.318.165 1.827.206.508.316.81.398 1.36.083.549-.192 1.222-.302 1.524 0 0-.179.536.233.824.358.248 1.704.18 2.308.18.605 0 1.511.219 2.088.109.715-.124.824-.55.399-.77-.426-.22-1.072-.329-1.91-.933-.22-.152-.522-.289-.563-.412-.041-.124-.041-.838-.027-1.457.013-.618.22-1.414.288-1.84.064-.398-.076-.388-.262-.351.032-.147.066-.292.097-.446.344-.632.193-1.223.193-1.223.82-1.044.4-3.27.22-4.048.64.303.96.188.96.188.102-.055.192-.134.274-.224.337-.362.51-.916.51-.916V11c.782-.783 1.151-1.936.26-2.692a1.331 1.331 0 0 0-.219-1.263 1.56 1.56 0 0 0-.37-1.731 1.36 1.36 0 0 0-.487-.297c-.2-.295-.245-.417-.572-.349-.15-.165-.178-.288-.494-.178 0 0-.096-.234-.275-.289a.25.25 0 0 0-.05-.015c-.302-.21-.576-.215-.772-.16-.064-.048-.061-.124-.07-.388-.008-.2-.019-.486-.031-.744.027-.328.102-.974.126-1.303.028-.37.042-.948-.123-1.195C18.303.12 17.754-.003 17.21 0zm-.005.34c.7 0 1.002.22 1.044.343.013.028.082.495.04.797-.013.11-.027.509-.054.687-.014.179-.069.385-.124.673-.041.234-.233.495-.384.536-.261.069-.742.055-1.017 0-.069-.014-.124-.055-.192-.096-.151-.248-.234-.44-.261-.742-.028-.289-.083-.412-.096-.632-.014-.33-.014-.55-.014-.55.014-.178.069-.618.069-.659.013-.123.233-.357.989-.357zm-1.133 2.702c.146.149.301.306.432.416.124.11.426.096.7.096.248 0 .468.028.564-.027.154-.077.355-.235.523-.394.011.152.022.304.026.435.01.295-.043.468.024.57-.082.048-.174.105-.269.156-.151.08-.306.136-.403.115h-.002c-.209-.035-.931-.215-1.331-.407-.167-.259-.335-.398-.326-.448.027-.137.04-.247.054-.425.004-.03.005-.058.008-.088zm-.853.69l.035.001c.424.036.65.152.808.284l.076.03.008-.027c.047.03.102.06.162.088.47.159 1.104.308 1.309.353.247.055.645-.192.838-.316.343-.22.783-.04.989.193.137.15.192.247.192.288.316-.11.357.041.508.206.385-.179.412.041.44.137-.122 0-.298.014-.538.04l-.012-.012c-.144-.153-.402-.289-.599-.384-.087-.031-.18-.049-.252-.097-.11-.055-.22-.137-.385-.123-.687.082-.824.315-1.415.178-.577-.134-.737-.254-1.333-.221l.001.026c-.105.016-.2.03-.22.03-.206.012-.722.067-1.153-.1a1.256 1.256 0 0 0-.161-.076l-.005-.002h-.001c-.18-.07-.39-.11-.63-.112h-.026c.218-.11.356-.259.56-.218.22.041.44.22.564.357a.858.858 0 0 0-.178-.288c.128-.09.245-.229.418-.234zm-1.1.545c.15.002.28.026.417.073.018.009.034.018.059.029.288.137.81.164 1.25.137a2.26 2.26 0 0 0 .563-.095c.322.024.514.11.977.216.31.07.502.045.695-.007.193-.053.386-.13.723-.17a.542.542 0 0 1 .188.013c.038.02.075.04.11.061.062.049.214.135.343.189.164.068.59.357.645.425a.1.1 0 0 0 .038.03c.242.314.407.755.396 1.21-.06.46-.426.214-.626.12-.412-.178-.824-.302-1.305-.302-.48 0-1.099.041-1.635.179-.741.206-.961.192-1.29.027-.33-.178-.907-.618-.907-.618v.01c-.007-.007-.012-.012-.014-.01-.042.069-.138.247-.193.33-.027.522-.343 1.346-.934 1.552a.547.547 0 0 1-.467-.041 2.503 2.503 0 0 0-.55-.275c.481.384.729.673.949 1.181.174.43.415 1.017 1.002 1.646.363-.004.725.097.962.346.137.137.357.289.33.426 0 .041-.083.151-.151.234a3.231 3.231 0 0 1-.207.22c-.054.04-.247.192-.288.22-.041.027-.096.095-.137.109-.138.069-.289.014-.426-.055s.027-.082-.124-.192c-.34-.24-.541-.411-.454-.832-.932-.794-2.561-1.26-2.911-2.108-.22-.55-.248-.824-.042-1.058.605-.687.371-1.346.825-1.634.425-.275.783.04.989.33-.124-.509-.55-.633-.55-.674 0-.632.605-1.071 1.21-1.181.218-.041.389-.062.54-.06zm-1.847.534c-.14.196-.231.435-.246.721-.206.028-.673.055-.907.907a3.39 3.39 0 0 1-.214.62c-.103.045-2.946 1.274-5.229 2.542l-.01-.007c-.32.18-.627.363-.919.546l-.125.077-.001.003c-1.136.723-2.04 1.45-2.637 2.112.412-2.679 2.528-4.08 3.53-4.698 2.42-1.489 4.629-2.225 6.758-2.823zm8.037.323c.26-.004.536.06.756.275.59.577.425 1.209.247 1.648.15.179.508.687.288 1.291-.04.138-.343.138-.563.495.55-.316.893-.233 1.017.165.192.618-.234 1.36-.605 1.772 0-.014-.014-.028-.014-.041-.055.206-.123.604-.535 1.044-.206.22-.371.192-.605.137-.215-.054-.322-.142-.543-.276-.036-.207-.102-.482-.102-.59 0-.044-.004-.141-.01-.243.032-.036.066-.074.106-.114 0 0 .178-.247.44-.233.26.014.535-.041.604-.11 0-.48-.55-.494-.357-1.319.013-.04.082-.11.302-.137-.33-.069-.48-.083-.714-.302l-.013-.013c.11-.253.224-.457.301-.605.193-.385.082-.852.082-.852.207-.069.385-.179.413-.247.203-.673-.164-1.322-.605-1.74.036-.003.073-.005.11-.006zm-5.46.925c.01.016.02.033.034.05.179.22.577.495 1.113.673.26.083.467.028.7-.027 1.123-.278 2.304-.346 3.33.155a1.82 1.82 0 0 1-.157 1.068c-.232.465-.533 1.068-.48 2.215-.246.044-1.419.144-1.992.037-.521-.097-1.416-.525-1.62-.69a6.703 6.703 0 0 1-.125-.848 1.37 1.37 0 0 0 .454-.343c-.412.068-.577.04-.825-.097-.235-.13-.642-.533-.87-.82.229-.29.393-.69.335-1.226.037-.05.07-.099.102-.147zm-4.38 1.598c-.09.253.093.654.224.953.508 1.179 2.07 1.29 3.127 2.18a.723.723 0 0 0 .06.388c.083.165.371.413.371.413-.055.054-.027.164-.027.164.204.217.504.243.547.246-.435 1.248-.816 2.626-.451 4.095-.179.244-.368.445-.531.668a.851.851 0 0 1-.444-.31c-.591-.852-1.457-1.416-3.023-1.374-2.349.055-3.283-.907-3.461-2.748-.094-.974-.357-1.922-.888-2.479C7.489 9.014 9.6 7.937 10.268 7.73a2.8 2.8 0 0 0 .2-.073zm3.496.18c.381.442.795.727 1.193.979.082.343.11.577.192 1.03h-.041l-.027.308a2.836 2.836 0 0 0-.62-.113l.001-.003c-.893-1.057-.7-1.47-1.058-2.019.097-.034.225-.094.36-.182zm5.911 1.086c.076.067.178.12.323.154-.327.68.33.912.37 1.17-.143.083-.367.037-.603.025-.115-.006-.229.065-.321.147l.032-.367c.006-.43.09-.809.2-1.13zM15.79 9.947c.024.035.178.131 1.002.352 1.026.275 2.323.12 2.55.09a.378.378 0 0 1-.022.089c0 .343.055.59.096.81.053.308.13.533.163.74l.008-.007c.234 1.367.561 3.133-.267 4.048.041.192.069.467.014.783a3.204 3.204 0 0 1-.151.535 2.29 2.29 0 0 0-.108.352c-1.1.142-1.755.055-2.06-.015.123-.374.407-.754.876-.735-.022-.911-.264-1.223-.511-1.891.395-.883.299-1.665.621-2.848-.247.261-.44 1.209-.604 1.786-.206.838-.563 1.648-1.525 2.294 0 .22-.069.384-.151.494-.179.261-.412.344-.494.77.11-.138.26-.261.26-.22a8.51 8.51 0 0 1-.025.493l.012.001c-.165 1.044-.522 1.525-.742 2.115-.151.426-.096 1.36-.151 1.374-.385.083-.975-.068-1.14-.15.162-1.14.019-2.278.436-3.6l-.015-.006c.16-.554.478-.878.939-1.464-.161-.52-.532-1.64.266-4.182.033-.014.067-.03.105-.049l.206-.137c.04-.028.096-.069.137-.096.069-.042.371-.371.412-.412.096-.097.165-.124.192-.234.055-.206-.247-.412-.37-.55-.018-.019-.03-.034-.043-.05.013-.039.027-.077.042-.114.01-.125.028-.26.042-.367zm.883 7.942c.05.002.174.122.751.158.66.04 1.539-.083 1.772-.138.234-.055.097.11.069.275l-.026.169c-.399.134-1.008.188-1.416.202-.393.013-.846-.012-1.161-.11-.048-.26-.063-.47-.007-.55a.024.024 0 0 1 .018-.006zm2.506.846c-.02.135-.035.223-.058.372-.388.12-.888.122-1.27.135a4.413 4.413 0 0 1-1.012-.07 2.065 2.065 0 0 1-.033-.109 11.343 11.343 0 0 1-.065-.252c.179.034.53.079 1.15.087a4.142 4.142 0 0 0 1.288-.163zm-.106.685c-.069.44-.055 1.786-.014 2.157.014.11.948.522 1.277.77.107.085.259.157.422.222.042.042.116.105.197.203.162.213.052.436-.135.526-.264-.007-.568-.052-1.074-.128-.695-.104-1.129-.101-1.73-.106v-.003c-.152-.275-.056-.728-.056-.728a2.2 2.2 0 0 1-.809-.18l.012-.026c.234-.48.22-.591.151-1.415-.047-.578-.196-.883-.335-1.195.169.016.409.035.857.041a4.567 4.567 0 0 0 1.237-.138zm-5.306 2.084c.243 0 .6.032.676.1v.014c.014.165.165.399.11.522-.027.069-.096-.041-.192-.068.041.26.151.741.316 1.112.11.248.041.426-.33.495-.33.014-.755 0-1.112-.083-.412-.206-.55-.316-.467-.7.068-.275.494-.59.865-.838-.206.014-.426.165-.398-.014.055-.357.206-.33.302-.508-.02-.02.084-.032.23-.032z" />
+							</svg>GSAP</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#F03C2E"
+									d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" />
+							</svg>Git</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#F2F0EC"
+									d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+							</svg>GitHub</span><span><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path fill="#3C91D4"
+									d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z" />
+							</svg>C++</span></div>
+				</div>
+			</div>
+
+<section id="about">
+	<span class="sec-bg-num" aria-hidden="true">01</span>
+	<div class="wrap">
+		<div class="about-top">
+			<div class="l">
+				<span class="eyebrow dark rv"><span class="sq"></span> 01 / About Harsh</span>
+				<h2 class="rv">Engineering between <span class="red">Artificial Intelligence</span> and production web.</h2>
+			</div>
+			<p class="r rv">Information Technology student focused on real-time Machine Learning systems, full-stack institutional platforms, and purposeful frontend craft.</p>
+		</div>
+
+		<div class="about-grid">
+			<div class="about-img-col">
+				<div class="pt"><img src="myself2.jpeg" alt="Harsh Kadikar" loading="lazy" /></div>
+				<div class="pt-bar"><span>Harsh Kadikar</span><b>ER.HARSH</b></div>
+			</div>
+
+			<div class="about-body">
+				<div class="about-copy rv">
+					<p>I am an <strong>Information Technology student</strong> passionate about AI, computer vision, and modern web engineering. My work bridges real-time Machine Learning pipelines with responsive, interactive user interfaces that feel sharp and intentional.</p>
+					<p>From tuning <strong>YOLOv8 models</strong> for live license plate recognition to shipping a multi-college <strong>Django &amp; PostgreSQL</strong> student portal, I care equally about architectural reliability, speed, and visual polish.</p>
+				</div>
+
+				<div class="pillars">
+					<div class="pillar rv">
+						<span>01</span>
+						<h4>AI &amp; Computer Vision</h4>
+						<p>Real-time detection, OCR pipelines, and ML classifiers built with YOLOv8, OpenCV, and Scikit-learn.</p>
+					</div>
+					<div class="pillar rv">
+						<span>02</span>
+						<h4>Full-Stack Platforms</h4>
+						<p>Structured web systems with Python, Django, Flask, PostgreSQL, SQLite, and Docker workflows.</p>
+					</div>
+					<div class="pillar rv">
+						<span>03</span>
+						<h4>Interactive Web UI</h4>
+						<p>Responsive interfaces engineered with JavaScript, React, Tailwind CSS, and choreographed GSAP motion.</p>
+					</div>
+				</div>
+
+				<div class="about-stats rv">
+					<div><b>4<em>+</em></b><span>Major Projects Built</span></div>
+					<div><b>2023</b><span>SSIP Hackathon Finalist</span></div>
+					<div><b>B.E<em>.</em></b><span>Information Technology</span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="skills">
+	<span class="sec-bg-num" aria-hidden="true">02</span>
+	<div class="wrap">
+		<div class="sec-head">
+			<div class="l">
+				<span class="eyebrow rv"><span class="sq"></span> 02 / Technical Matrix</span>
+				<h2 class="rv">Tools, frameworks &amp; <span class="acc">engineering stack.</span></h2>
+			</div>
+			<p class="r rv">A focused toolkit spanning backend architecture, relational databases, computer vision, and modern interactive frontends.</p>
+		</div>
+
+		<div class="skill-matrix">
+			<div class="sk-box wide">
+				<div>
+					<div class="sk-top"><span class="sk-num">01</span><span class="sk-cat">Core Stack</span></div>
+					<h3>Programming Languages</h3>
+					<p class="sk-desc">Strong foundation in Python and modern web languages for algorithmic problem solving, scripting, and full-stack development.</p>
+				</div>
+				<div class="sk-tags"><span>Python</span><span>C++</span><span>JavaScript (ES6+)</span><span>SQL</span><span>HTML5</span><span>CSS3</span></div>
+			</div>
+
+			<div class="sk-box">
+				<div>
+					<div class="sk-top"><span class="sk-num">02</span><span class="sk-cat">Server</span></div>
+					<h3>Backend &amp; APIs</h3>
+					<p class="sk-desc">Structured routing, workflows, RBAC security, and API integrations.</p>
+				</div>
+				<div class="sk-tags"><span>Django</span><span>Flask</span><span>Node.js</span><span>Speech API</span></div>
+			</div>
+
+			<div class="sk-box">
+				<div>
+					<div class="sk-top"><span class="sk-num">03</span><span class="sk-cat">Data</span></div>
+					<h3>Databases</h3>
+					<p class="sk-desc">Relational schema design for multi-college portals and analytics apps.</p>
+				</div>
+				<div class="sk-tags"><span>PostgreSQL</span><span>SQLite</span></div>
+			</div>
+
+			<div class="sk-box">
+				<div>
+					<div class="sk-top"><span class="sk-num">04</span><span class="sk-cat">Interface</span></div>
+					<h3>Frameworks &amp; UI</h3>
+					<p class="sk-desc">Responsive layouts, component architecture, and motion design.</p>
+				</div>
+				<div class="sk-tags"><span>React.js</span><span>Tailwind CSS</span><span>GSAP</span><span>Streamlit</span></div>
+			</div>
+
+			<div class="sk-box">
+				<div>
+					<div class="sk-top"><span class="sk-num">05</span><span class="sk-cat">Intelligence</span></div>
+					<h3>AI / ML &amp; Vision</h3>
+					<p class="sk-desc">Object detection, OCR extraction, and predictive classification.</p>
+				</div>
+				<div class="sk-tags"><span>YOLOv8</span><span>OpenCV</span><span>OCR</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span></div>
+			</div>
+
+			<div class="sk-box wide">
+				<div>
+					<div class="sk-top"><span class="sk-num">06</span><span class="sk-cat">Workflow</span></div>
+					<h3>Development Tools &amp; Containers</h3>
+					<p class="sk-desc">Version control, reproducible container environments, and experiment notebooks used to ship reliable builds.</p>
+				</div>
+				<div class="sk-tags"><span>Docker</span><span>Git</span><span>GitHub</span><span>Google Colab</span><span>VS Code</span></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="projects">
+	<span class="sec-bg-num" aria-hidden="true">03</span>
+	<div class="wrap">
+		<div class="sec-head dark">
+			<div class="l">
+				<span class="eyebrow dark rv"><span class="sq"></span> 03 / Selected Works</span>
+				<h2 class="rv">Shipped platforms &amp; <span class="acc">AI systems.</span></h2>
+			</div>
+			<p class="r rv">05 projects led by an institutional multi-college portal, followed by computer-vision, ML, and data-science builds.</p>
+		</div>
+
+		<!-- FLAGSHIP 01: YUWAGITA PORTAL -->
+		<article class="flagship rv">
+			<div class="fl-head">
+				<div class="fl-badges">
+					<span class="badge-red">Flagship Project 01</span>
+					<span class="badge-line">Associated with SVKM</span>
+				</div>
+				<span class="fl-meta">Live Platform &middot; <b>yuwagita.in</b></span>
+			</div>
+
+			<div class="fl-media">
+				<div class="media">
+					<span class="media-tag">Institutional Web Portal</span>
+					<img class="on" src="yuwagita.png" alt="YuwaGita Portal" />
+				</div>
+			</div>
+
+			<div class="fl-body">
+				<div class="fl-info">
+					<h3>YuwaGita <span class="acc">Portal</span></h3>
+					<p>Designed and developed YuwaGita Portal, a full-stack student management and application platform built for institutional use and associated with SVKM. It digitizes student registration, application submissions, mentor approvals and administrative workflows&mdash;connecting students, mentors and administrators through a centralized system built to support multiple colleges and large-scale participation.</p>
+					<div class="fl-tech">
+						<span>Python</span><span>Django</span><span>PostgreSQL</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Docker</span>
+					</div>
+					<a class="btn red mag" href="https://yuwagita.in" target="_blank" rel="noopener noreferrer">Visit Live Website &#8599;</a>
+				</div>
+
+				<div class="fl-caps">
+					<div class="cap"><b>01</b><strong>Student Registration</strong><span>Digital onboarding and structured participant profiles across colleges.</span></div>
+					<div class="cap"><b>02</b><strong>Application Submissions</strong><span>Centralized intake replacing scattered manual forms and spreadsheets.</span></div>
+					<div class="cap"><b>03</b><strong>Mentor Approvals</strong><span>Guided verification stages connecting mentors directly to student submissions.</span></div>
+					<div class="cap"><b>04</b><strong>Admin Workflows</strong><span>Streamlined oversight dashboards for coordinators and institutional review.</span></div>
+					<div class="cap"><b>05</b><strong>Multi-College Support</strong><span>Structured architecture accommodating participation across multiple colleges.</span></div>
+					<div class="cap"><b>06</b><strong>Centralized Management</strong><span>Single source of truth for students, mentors, and administrators.</span></div>
+				</div>
+			</div>
+		</article>
+
+		<!-- PROJECTS 02–05 -->
+		<div class="proj-list">
+			<article class="proj alt">
+				<div class="pm"><div class="media">
+					<span class="media-tag">6 Views &middot; Live Preview</span>
+					<img class="on" src="L1.png" alt="License plate recognition scan 1" /><img src="L2.png" alt="License plate recognition scan 2" loading="lazy" /><img src="L3.png" alt="License plate recognition scan 3" loading="lazy" /><img src="L4.png" alt="License plate recognition scan 4" loading="lazy" /><img src="L5.png" alt="License plate recognition scan 5" loading="lazy" /><img src="L6.png" alt="License plate recognition scan 6" loading="lazy" />
+				</div></div>
+				<div class="pc">
+					<span class="proj-num">02</span>
+					<span class="proj-cat">Computer Vision</span>
+					<h3>License Plate Recognition</h3>
+					<p>A real-time system built with YOLOv8 and OCR. Features live webcam scanning, history tracking, and a memo system wrapped in a GSAP-enhanced modern UI.</p>
+					<div class="p-tech"><span>YOLOv8</span><span>OCR</span><span>Flask</span></div>
+					<a class="p-lk mag" href="https://github.com/hsk081004/License-Plate-Recognition-System" target="_blank" rel="noopener noreferrer">View Details &rarr;</a>
+				</div>
+			</article>
+
+			<article class="proj">
+				<div class="pm"><div class="media">
+					<span class="media-tag">5 Views &middot; SSIP'23 Finalist</span>
+					<img class="on" src="T1.jpg" alt="Tribal Assistance Portal 1" /><img src="T2.jpg" alt="Tribal Assistance Portal 2" loading="lazy" /><img src="T3.jpg" alt="Tribal Assistance Portal 3" loading="lazy" /><img src="T4.jpg" alt="Tribal Assistance Portal 4" loading="lazy" /><img src="T5.jpg" alt="Tribal Assistance Portal 5" loading="lazy" />
+				</div></div>
+				<div class="pc">
+					<span class="proj-num">03</span>
+					<span class="proj-cat">SSIP'23 Finalist</span>
+					<h3>Tribal Assistance Portal</h3>
+					<p>Speech-enabled web portal simplifying government scheme access for tribal citizens. Includes admin verification dashboards and automated email notifications.</p>
+					<div class="p-tech"><span>React</span><span>Speech API</span><span>Node</span></div>
+					<a class="p-lk mag" href="https://github.com/hsk081004/Tribal-Assistance-Portal" target="_blank" rel="noopener noreferrer">View Details &rarr;</a>
+				</div>
+			</article>
+
+			<article class="proj alt">
+				<div class="pm"><div class="media">
+					<span class="media-tag">Recommendation Engine</span>
+					<img class="on" src="M2.png" alt="Movie Recommender dashboard" loading="lazy" />
+				</div></div>
+				<div class="pc">
+					<span class="proj-num">04</span>
+					<span class="proj-cat">Machine Learning</span>
+					<h3>Movie Recommender</h3>
+					<p>Content-based filtering system analyzing genres and user preferences to suggest movies. Features a clean, interactive frontend for browsing results.</p>
+					<div class="p-tech"><span>Python</span><span>Scikit-learn</span><span>Streamlit</span></div>
+					<a class="p-lk mag" href="https://github.com/hsk081004/movie-recommender" target="_blank" rel="noopener noreferrer">View Details &rarr;</a>
+				</div>
+			</article>
+
+			<article class="proj">
+				<div class="pm"><div class="media">
+					<span class="media-tag">10 Views &middot; Analytics Dashboard</span>
+					<img class="on" src="HR1.png" alt="EchoHR dashboard 1" loading="lazy" /><img src="HR2.png" alt="EchoHR dashboard 2" loading="lazy" /><img src="HR3.png" alt="EchoHR dashboard 3" loading="lazy" /><img src="HR4.png" alt="EchoHR dashboard 4" loading="lazy" /><img src="HR5.png" alt="EchoHR dashboard 5" loading="lazy" /><img src="HR6.png" alt="EchoHR dashboard 6" loading="lazy" /><img src="HR7.png" alt="EchoHR dashboard 7" loading="lazy" /><img src="HR8.png" alt="EchoHR dashboard 8" loading="lazy" /><img src="HR9.png" alt="EchoHR dashboard 9" loading="lazy" /><img src="HR10.png" alt="EchoHR dashboard 10" loading="lazy" />
+				</div></div>
+				<div class="pc">
+					<span class="proj-num">05</span>
+					<span class="proj-cat">Data Science</span>
+					<h3>EchoHR: Attrition AI</h3>
+					<p>B.E. IT final-year project using Random Forest classifiers to predict employee turnover, with a full risk-assessment dashboard, executive insights, and RBAC security.</p>
+					<div class="p-tech"><span>Flask</span><span>Scikit-learn</span><span>SQLite</span></div>
+					<a class="p-lk mag" href="https://github.com/hsk081004/EchoHR" target="_blank" rel="noopener noreferrer">View Details &rarr;</a>
+				</div>
+			</article>
+		</div>
+	</div>
+</section>
+
+<section id="recognitions">
+	<div class="wrap">
+		<div class="rec-grid">
+			<div class="rec-left">
+				<span class="eyebrow on-red rv"><span class="sq"></span> 04 / Recognitions</span>
+				<h2 class="rv">Milestones &amp; credentials.</h2>
+				<div class="rec-card rv">
+					<span class="rk">Hackathon &middot; 2023</span>
+					<h4>SSIP Hackathon 2023 &mdash; Finalist</h4>
+					<p>Selected among top teams for building a scalable Natural Farming Marketplace solution.</p>
+				</div>
+				<div class="rec-card alt rv">
+					<span class="rk">Certification &middot; Data Science</span>
+					<h4>NPTEL Certification</h4>
+					<p>Focused on Python for Data Science, NumPy, and Data Visualization fundamentals.</p>
+				</div>
+			</div>
+			<div class="rec-right">
+				<div class="cert-frame rv">
+					<div class="cert"><img src="SSIP_Certificate.png" alt="SSIP Hackathon certificate of achievement" loading="lazy" /></div>
+					<div class="cert-cap"><span>Certificate of Achievement</span><b>SSIP'23</b></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="contact">
+	<div class="wrap">
+		<div class="ct-head">
+			<span class="eyebrow rv"><span class="sq"></span> 05 / Contact</span>
+			<h2 class="rv">Let's build <span class="red">something</span> real.</h2>
+			<p class="ct-sub rv">Open to collaborations, software engineering opportunities, and full-stack or AI/ML product builds.</p>
+		</div>
+
+		<div class="mail-strip rv">
+			<span class="addr" id="mail-addr">harshkadikar@gmail.com</span>
+			<div class="mail-actions">
+				<button type="button" class="btn ghost mag" id="copy-mail">Copy Email</button>
+				<a class="btn red mag" href="mailto:harshkadikar@gmail.com">Email Me &rarr;</a>
+			</div>
+		</div>
+
+		<div class="soc-grid rv">
+			<a class="soc-row mag" href="https://linkedin.com/in/HarshKadikar" target="_blank" rel="noopener noreferrer">
+				<div><span>Professional Network</span><strong>LinkedIn</strong></div><i>&#8599;</i>
+			</a>
+			<a class="soc-row mag" href="https://github.com/hsk081004" target="_blank" rel="noopener noreferrer">
+				<div><span>Source Code &amp; Projects</span><strong>GitHub</strong></div><i>&#8599;</i>
+			</a>
+			<a class="soc-row mag" href="https://instagram.com/harshkadikar" target="_blank" rel="noopener noreferrer">
+				<div><span>Updates &amp; Visuals</span><strong>Instagram</strong></div><i>&#8599;</i>
+			</a>
+		</div>
+
+		<footer>
+			<div>
+				<span class="f-brand"><span>ER<i>.</i>HARSH</span></span>
+				<p style="max-width:340px;line-height:1.6">Harsh Kadikar &mdash; Information Technology student building AI/ML systems and full-stack web platforms.</p>
+			</div>
+			<div>
+				<h5>Navigation</h5>
+				<ul>
+					<li><a href="#about">About</a></li>
+					<li><a href="#skills">Skills</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#recognitions">Recognitions</a></li>
+				</ul>
+			</div>
+			<div>
+				<h5>Direct</h5>
+				<ul>
+					<li><a href="mailto:harshkadikar@gmail.com">Email</a></li>
+					<li><a href="https://yuwagita.in" target="_blank" rel="noopener noreferrer">YuwaGita Portal</a></li>
+					<li><a href="Harsh%20Kadikar%20Resume.pdf" target="_blank" rel="noopener">Resume PDF</a></li>
+				</ul>
+			</div>
+			<div class="f-bottom">
+				<span>&copy; <span id="yr">2026</span> Harsh Kadikar. All Rights Reserved.</span>
+				<span>ER.HARSH &mdash; Built with Precision</span>
+			</div>
+		</footer>
+	</div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+	if (window.__erHarshInit) return;
+	window.__erHarshInit = true;
+	const $ = (s, c = document) => [...c.querySelectorAll(s)];
+	const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+	const isMobile = matchMedia('(max-width: 768px)').matches;
+	const pre = document.getElementById('pre');
+	const lockScroll = lock => {
+		const val = lock ? 'hidden' : '';
+		document.documentElement.style.overflow = val;
+		document.body.style.overflow = val;
+	};
+	let preClosed = false;
+	const hidePre = () => {
+		if (preClosed) return;
+		preClosed = true;
+		lockScroll(false);
+		if (pre) {
+			pre.style.display = 'none';
+			pre.style.pointerEvents = 'none';
+		}
+		if (window.ScrollTrigger) ScrollTrigger.refresh();
+	};
+	lockScroll(!rm);
+	const yr = document.getElementById('yr');
+	if (yr) yr.textContent = new Date().getFullYear();
+	const prog = document.getElementById('prog');
+	if (prog) {
+		const up = () => {
+			const h = document.documentElement.scrollHeight - innerHeight;
+			prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0) + ')';
+		};
+		addEventListener('scroll', up, { passive: true }); up();
+	}
+
+	/* nav state, menu, active link (independent of GSAP) */
+	const nav = document.getElementById('nav');
+	const onScroll = () => nav.classList.toggle('s', scrollY > 50);
+	addEventListener('scroll', onScroll, { passive: true }); onScroll();
+	const menu = document.getElementById('menu'), mb = document.getElementById('mb');
+	const setMenu = o => { menu.classList.toggle('o', o); mb.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
+	mb.onclick = () => setMenu(true);
+	document.getElementById('mc').onclick = () => setMenu(false);
+	$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+	addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+	/* copy email micro-interaction */
+	const copyBtn = document.getElementById('copy-mail');
+	if (copyBtn) {
+		copyBtn.addEventListener('click', () => {
+			const email = 'harshkadikar@gmail.com';
+			const done = () => {
+				copyBtn.textContent = 'Copied!';
+				setTimeout(() => (copyBtn.textContent = 'Copy Email'), 1800);
 			};
-		</script>
-
-		<style>
-			body {
-				background-color: #050505;
-				color: white;
-				overflow-x: hidden;
-				cursor: none; /* Custom cursor container */
-				visibility: hidden; /* Hide content until GSAP starts */
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(email).then(done).catch(() => {});
+			} else {
+				const ta = document.createElement('textarea');
+				ta.value = email;
+				document.body.appendChild(ta);
+				ta.select();
+				try { document.execCommand('copy'); done(); } catch {}
+				ta.remove();
 			}
-
-			/* Ensure loader is visible immediately */
-			#preloader {
-				visibility: visible;
-			}
-
-			/* Custom Scrollbar */
-			::-webkit-scrollbar {
-				width: 8px;
-			}
-			::-webkit-scrollbar-track {
-				background: #050505;
-			}
-			::-webkit-scrollbar-thumb {
-				background: #333;
-				border-radius: 4px;
-			}
-			::-webkit-scrollbar-thumb:hover {
-				background: #dc0000;
-			}
-
-			/* Typography Utilities */
-			.text-outline {
-				-webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-				color: transparent;
-				transition: all 0.5s ease;
-			}
-			.group:hover .text-outline {
-				-webkit-text-stroke: 0px;
-				color: white;
-			}
-
-			/* Mobile Link Specifics */
-			.mobile-link {
-				/* Removing stroke for mobile to ensure visibility */
-				-webkit-text-stroke: 0px;
-			}
-
-			/* Custom Cursor */
-			#cursor {
-				position: fixed;
-				top: 0;
-				left: 0;
-				width: 20px;
-				height: 20px;
-				border: 2px solid #dc0000;
-				border-radius: 50%;
-				pointer-events: none;
-				z-index: 9999;
-				transform: translate(-50%, -50%);
-				transition:
-					width 0.3s,
-					height 0.3s,
-					background-color 0.3s;
-				mix-blend-mode: difference;
-			}
-			#cursor.hovered {
-				width: 50px;
-				height: 50px;
-				background-color: rgba(220, 0, 0, 0.2);
-				border-color: transparent;
-			}
-
-			/* Hero Canvas */
-			#hero-canvas {
-				position: absolute;
-				top: 0;
-				left: 0;
-				width: 100%;
-				height: 100%;
-				z-index: -1;
-				opacity: 0.4;
-			}
-
-			/* Preloader Styles - Ferrari Red */
-			.loader-panel {
-				position: fixed;
-				top: 0;
-				height: 100%;
-				width: 50%;
-				background-color: #dc0000;
-				z-index: 9000;
-				transition: transform 0.1s ease;
-			}
-			.loader-panel-left {
-				left: 0;
-				border-right: 1px solid rgba(0, 0, 0, 0.1);
-			}
-			.loader-panel-right {
-				right: 0;
-				border-left: 1px solid rgba(0, 0, 0, 0.1);
-			}
-
-			.loader-content {
-				position: fixed;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%);
-				z-index: 9001;
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-			}
-
-			/* Utility for reveal animations */
-			.reveal-text {
-				clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
-			}
-
-			.char {
-				display: inline-block;
-			}
-
-			/* Card Hover Effects */
-			.project-card {
-				transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-			}
-			.project-card:hover {
-				transform: translateY(-10px);
-			}
-
-			/* Floating Resume Button Styles */
-			.resume-btn-float {
-				position: fixed;
-				bottom: 30px;
-				right: 30px;
-				z-index: 999;
-				box-shadow: 0 10px 30px rgba(220, 0, 0, 0.4);
-			}
-
-			/* Slideshow Specifics */
-			.slide-image {
-				position: absolute;
-				top: 0;
-				left: 0;
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				opacity: 0;
-				z-index: 1;
-			}
-			.slide-image.active {
-				opacity: 1;
-				z-index: 10;
-			}
-
-			/* Navbar Scroll Effect */
-			nav {
-				transition: all 0.4s ease;
-			}
-			nav.nav-scrolled {
-				background-color: rgba(5, 5, 5, 0.9); /* Darker for better visibility */
-				backdrop-filter: blur(20px); /* Stronger Blur */
-				-webkit-backdrop-filter: blur(20px);
-				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-				padding-top: 15px;
-				padding-bottom: 15px;
-			}
-		</style>
-	</head>
-	<body class="antialiased">
-		<!-- PRELOADER -->
-		<div id="preloader">
-			<div
-				class="loader-panel loader-panel-left flex items-center justify-end pr-4"
-			></div>
-			<div
-				class="loader-panel loader-panel-right flex items-center justify-start pl-4"
-			></div>
-
-			<div class="loader-content overflow-hidden text-center">
-				<!-- Logo Container -->
-				<div class="relative mb-4">
-					<h1
-						class="loader-logo text-8xl md:text-9xl font-display font-bold text-white tracking-tighter"
-					>
-						HK
-					</h1>
-					<!-- Glitch/Red Effect - Black on Red bg -->
-					<h1
-						class="loader-logo-glitch absolute top-0 left-0 text-8xl md:text-9xl font-display font-bold text-black opacity-0 tracking-tighter"
-						style="transform: translate(2px, 2px)"
-					>
-						HK
-					</h1>
-				</div>
-
-				<div class="loader-text overflow-hidden mt-2">
-					<p class="font-sans text-xs uppercase tracking-[0.5em] text-white/80">
-						Portfolio Loading
-					</p>
-				</div>
-
-				<!-- Progress Line - White on Red -->
-				<div
-					class="w-48 h-[2px] bg-red-900 mt-6 relative overflow-hidden rounded-full"
-				>
-					<div
-						class="loader-progress absolute top-0 left-0 h-full w-full bg-white origin-left transform scale-x-0"
-					></div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Custom Cursor -->
-		<div id="cursor" class="hidden md:block"></div>
-
-		<!-- FLOATING RESUME BUTTON -->
-		<a
-			href="Harsh Kadikar Resume.pdf"
-			download
-			class="resume-btn-float w-16 h-16 bg-brand-red rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 hover-trigger group"
-		>
-			<i class="fa-solid fa-file-arrow-down text-white text-2xl"></i>
-			<!-- Tooltip -->
-			<span
-				class="absolute right-20 bg-white text-black text-xs font-bold py-2 px-4 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap tracking-wider"
-			>
-				DOWNLOAD RESUME
-			</span>
-		</a>
-
-		<!-- Navigation -->
-		<nav
-			class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center mix-blend-difference opacity-0 nav-item"
-		>
-			<a
-				href="#"
-				class="text-2xl font-display font-bold tracking-tighter hover-trigger text-white"
-				>HK.</a
-			>
-			<div
-				class="hidden md:flex items-center gap-8 text-sm font-medium tracking-widest uppercase"
-			>
-				<a
-					href="#about"
-					class="text-white hover:text-brand-red transition-colors hover-trigger"
-					>About</a
-				>
-				<a
-					href="#skills"
-					class="text-white hover:text-brand-red transition-colors hover-trigger"
-					>Skills</a
-				>
-				<a
-					href="#projects"
-					class="text-white hover:text-brand-red transition-colors hover-trigger"
-					>Projects</a
-				>
-				<a
-					href="#contact"
-					class="text-white hover:text-brand-red transition-colors hover-trigger"
-					>Contact</a
-				>
-				<a
-					href="Harsh Kadikar Resume.pdf"
-					target="_blank"
-					class="px-5 py-2 border border-brand-red text-white hover:bg-brand-red transition-all duration-300 hover-trigger"
-					>Resume</a
-				>
-			</div>
-			<!-- Mobile Menu Toggle Button -->
-			<button
-				id="mobile-toggle"
-				class="md:hidden text-2xl hover-trigger text-white z-50 p-2"
-			>
-				<i class="fa-solid fa-bars"></i>
-			</button>
-		</nav>
-
-		<!-- MOBILE MENU OVERLAY -->
-		<!-- Increased Z-Index to 5000 to ensure it's on top. Darker background for visibility. -->
-		<div
-			id="mobile-menu"
-			class="fixed inset-0 bg-black/95 backdrop-blur-xl z-[5000] flex flex-col justify-center items-center text-center opacity-0 pointer-events-none"
-		>
-			<button
-				id="mobile-close"
-				class="absolute top-8 right-8 text-white text-4xl hover-trigger hover:text-brand-red transition-colors z-[5001]"
-			>
-				<i class="fa-solid fa-xmark"></i>
-			</button>
-			<div class="flex flex-col gap-10">
-				<!-- Removed text-transparent/outline classes. Using solid white text for mobile visibility -->
-				<a
-					href="#about"
-					class="mobile-link text-6xl font-display font-bold uppercase text-white hover:text-brand-red transition-colors duration-300"
-					>About</a
-				>
-				<a
-					href="#skills"
-					class="mobile-link text-6xl font-display font-bold uppercase text-white hover:text-brand-red transition-colors duration-300"
-					>Skills</a
-				>
-				<a
-					href="#projects"
-					class="mobile-link text-6xl font-display font-bold uppercase text-white hover:text-brand-red transition-colors duration-300"
-					>Projects</a
-				>
-				<a
-					href="#contact"
-					class="mobile-link text-6xl font-display font-bold uppercase text-white hover:text-brand-red transition-colors duration-300"
-					>Contact</a
-				>
-				<a
-					href="Harsh Kadikar Resume.pdf"
-					target="_blank"
-					class="mobile-link text-2xl font-sans uppercase tracking-widest text-white border border-brand-red px-10 py-4 mt-6 hover:bg-brand-red transition-all"
-					>Resume</a
-				>
-			</div>
-		</div>
-
-		<!-- HERO SECTION -->
-		<header
-			class="relative h-screen flex flex-col justify-center items-center overflow-hidden"
-		>
-			<canvas id="hero-canvas"></canvas>
-
-			<div class="z-10 text-center px-4">
-				<div class="overflow-hidden mb-2">
-					<h2
-						class="hero-subtitle text-brand-red font-medium tracking-[0.3em] text-sm md:text-base uppercase translate-y-full"
-					>
-						IT Student | AI & Computer Vision | Frontend
-					</h2>
-				</div>
-
-				<div class="overflow-hidden">
-					<h1
-						class="hero-title font-display font-bold text-6xl md:text-8xl lg:text-9xl uppercase leading-tight tracking-tight mix-blend-overlay translate-y-[100%]"
-					>
-						Harsh<br />Kadikar
-					</h1>
-				</div>
-
-				<div class="mt-8 flex justify-center gap-4 opacity-0 hero-cta">
-					<a
-						href="#projects"
-						class="group relative px-8 py-3 bg-white text-black font-bold uppercase tracking-wider text-sm overflow-hidden hover-trigger"
-					>
-						<span
-							class="relative z-10 group-hover:text-white transition-colors duration-300"
-							>View Work</span
-						>
-						<div
-							class="absolute inset-0 bg-brand-red transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out"
-						></div>
-					</a>
-					<a
-						href="#contact"
-						class="px-8 py-3 border border-white/20 text-white font-bold uppercase tracking-wider text-sm hover:bg-white/10 transition-colors hover-trigger"
-					>
-						Contact Me
-					</a>
-				</div>
-			</div>
-
-			<!-- Scroll Indicator -->
-			<div
-				class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 hero-scroll"
-			>
-				<span class="text-[10px] uppercase tracking-widest">Scroll</span>
-				<div
-					class="w-[1px] h-12 bg-gradient-to-b from-brand-red to-transparent"
-				></div>
-			</div>
-		</header>
-
-		<!-- MARQUEE STRIP -->
-		<div
-			class="w-full bg-brand-red text-black py-3 overflow-hidden whitespace-nowrap border-y border-brand-red"
-		>
-			<div
-				class="marquee-content inline-block text-xl font-display font-bold uppercase tracking-widest"
-			>
-				Computer Vision • AI Solutions • Web Development • Data Science • Neural
-				Networks • GSAP Animations • Python • React • &nbsp; Computer Vision •
-				AI Solutions • Web Development • Data Science • Neural Networks • GSAP
-				Animations • Python • React • &nbsp;
-			</div>
-		</div>
-
-		<!-- ABOUT SECTION -->
-		<section
-			id="about"
-			class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto relative"
-		>
-			<div class="grid md:grid-cols-12 gap-12 items-center">
-				<div class="md:col-span-5 relative">
-					<!-- UPDATED: Personal Image -->
-					<div
-						class="aspect-[4/5] bg-brand-gray w-full relative overflow-hidden group"
-					>
-						<!-- Using uploaded image name: myself2.jpeg -->
-						<img
-							src="myself2.jpeg"
-							class="absolute inset-0 w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700"
-							alt="Harsh Kadikar"
-						/>
-
-						<!-- Gradient Overlay for text readability -->
-						<div
-							class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"
-						></div>
-
-						<div class="absolute bottom-0 left-0 p-6 z-10">
-							<p
-								class="text-4xl font-display font-bold text-transparent stroke-white text-outline"
-							>
-								HK
-							</p>
-						</div>
-					</div>
-					<!-- Decorative element -->
-					<div
-						class="absolute -bottom-6 -right-6 w-32 h-32 border border-brand-red/30 rounded-full animate-spin-slow"
-					></div>
-				</div>
-
-				<div class="md:col-span-7">
-					<span
-						class="text-brand-red font-medium tracking-widest uppercase text-sm mb-4 block reveal-header"
-						>Who I Am</span
-					>
-					<h2
-						class="text-4xl md:text-6xl font-display font-bold mb-8 leading-tight reveal-header"
-					>
-						Bridging the gap between
-						<span class="text-brand-text-muted">Artificial Intelligence</span>
-						and <span class="text-brand-red">Interactive Web</span>.
-					</h2>
-					<div
-						class="space-y-6 text-gray-400 text-lg leading-relaxed reveal-text-block"
-					>
-						<p>
-							I am an Information Technology student passionate about AI,
-							computer vision, and modern web experiences. My work focuses on
-							building real-time Machine Learning systems and crafting
-							interactive, GSAP-powered interfaces that feel alive.
-						</p>
-						<p>
-							Whether it's optimizing YOLO models for license plate recognition
-							or creating seamless web applications, I aim for performance,
-							precision, and aesthetic excellence.
-						</p>
-					</div>
-
-					<div class="mt-12 flex gap-8 reveal-stats">
-						<div>
-							<span class="block text-4xl font-display font-bold text-white"
-								>4+</span
-							>
-							<span class="text-sm text-gray-500 uppercase tracking-wider"
-								>Major Projects</span
-							>
-						</div>
-						<div>
-							<span class="block text-4xl font-display font-bold text-white"
-								>2023</span
-							>
-							<span class="text-sm text-gray-500 uppercase tracking-wider"
-								>SSIP Finalist</span
-							>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- SKILLS SECTION -->
-		<section id="skills" class="py-24 bg-brand-gray relative">
-			<div class="max-w-7xl mx-auto px-6 md:px-12">
-				<div
-					class="mb-16 border-b border-white/10 pb-8 flex flex-col md:flex-row justify-between items-end"
-				>
-					<h2 class="text-4xl md:text-7xl font-display font-bold uppercase">
-						Technical<br />Arsenal
-					</h2>
-					<p class="text-gray-400 max-w-sm mt-4 md:mt-0 text-right">
-						Tools and technologies I use to build the future.
-					</p>
-				</div>
-
-				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-					<!-- Category 1 -->
-					<div
-						class="skill-card bg-black/50 p-8 border border-white/5 hover:border-brand-red/50 transition-colors group hover-trigger"
-					>
-						<div
-							class="h-12 w-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors"
-						>
-							<i class="fa-solid fa-code text-xl"></i>
-						</div>
-						<h3 class="text-xl font-bold mb-4">Languages</h3>
-						<ul class="space-y-2 text-gray-400 text-sm">
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Python & C++
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								JavaScript (ES6+)
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								SQL
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								HTML5 / CSS3
-							</li>
-						</ul>
-					</div>
-
-					<!-- Category 2 -->
-					<div
-						class="skill-card bg-black/50 p-8 border border-white/5 hover:border-brand-red/50 transition-colors group hover-trigger"
-					>
-						<div
-							class="h-12 w-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors"
-						>
-							<i class="fa-solid fa-brain text-xl"></i>
-						</div>
-						<h3 class="text-xl font-bold mb-4">AI / ML</h3>
-						<ul class="space-y-2 text-gray-400 text-sm">
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								YOLO Object Detection
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								OpenCV & OCR
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								NumPy & Pandas
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Real-time Systems
-							</li>
-						</ul>
-					</div>
-
-					<!-- Category 3 -->
-					<div
-						class="skill-card bg-black/50 p-8 border border-white/5 hover:border-brand-red/50 transition-colors group hover-trigger"
-					>
-						<div
-							class="h-12 w-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors"
-						>
-							<i class="fa-solid fa-laptop-code text-xl"></i>
-						</div>
-						<h3 class="text-xl font-bold mb-4">Web & UI</h3>
-						<ul class="space-y-2 text-gray-400 text-sm">
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								React.js
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								GSAP Animation
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Tailwind CSS
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Responsive Design
-							</li>
-						</ul>
-					</div>
-
-					<!-- Category 4 -->
-					<div
-						class="skill-card bg-black/50 p-8 border border-white/5 hover:border-brand-red/50 transition-colors group hover-trigger"
-					>
-						<div
-							class="h-12 w-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors"
-						>
-							<i class="fa-solid fa-screwdriver-wrench text-xl"></i>
-						</div>
-						<h3 class="text-xl font-bold mb-4">Tools</h3>
-						<ul class="space-y-2 text-gray-400 text-sm">
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Flask & Streamlit
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Google Colab
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								Git & GitHub
-							</li>
-							<li class="flex items-center gap-2">
-								<div class="w-1 h-1 bg-brand-red rounded-full"></div>
-								VS Code
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- PROJECTS SECTION -->
-		<section
-			id="projects"
-			class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto"
-		>
-			<div
-				class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20"
-			>
-				<div>
-					<span
-						class="text-brand-red font-medium tracking-widest uppercase text-sm mb-2 block"
-						>Selected Works</span
-					>
-					<h2
-						class="text-5xl md:text-8xl font-display font-bold uppercase leading-none"
-					>
-						Featured<br />Projects
-					</h2>
-				</div>
-				<div class="hidden md:block w-32 h-[1px] bg-white/20 mb-4"></div>
-			</div>
-
-			<div class="space-y-32">
-				<!-- Project 1 (Flagship): YUWAGITA PORTAL -->
-				<div
-					class="project-item group relative grid md:grid-cols-12 gap-8 lg:gap-12 items-center p-6 md:p-10 bg-brand-gray/40 border border-brand-red/30 rounded-sm overflow-hidden"
-				>
-					<div
-						class="absolute -top-24 -right-24 w-72 h-72 bg-brand-red/10 rounded-full blur-3xl pointer-events-none"
-					></div>
-					<div class="md:col-span-5 relative z-10">
-						<div class="flex flex-wrap items-center gap-3 mb-4">
-							<span
-								class="px-3 py-1 bg-brand-red text-white text-[11px] font-bold uppercase tracking-widest"
-								>Flagship Project</span
-							>
-							<span class="text-xs uppercase tracking-widest text-gray-400"
-								>Associated with SVKM</span
-							>
-						</div>
-						<span
-							class="text-brand-red font-bold tracking-widest text-xs uppercase mb-2 block"
-							>01 / University-Level Student Management &amp; Application Portal</span
-						>
-						<h3
-							class="text-3xl md:text-5xl font-display font-bold mb-6 group-hover:text-brand-red transition-colors"
-						>
-							YuwaGita Portal
-						</h3>
-						<p class="text-gray-300 mb-6 leading-relaxed">
-							Designed and developed YuwaGita Portal, a full-stack student
-							management and application platform built for institutional use.
-							The platform digitizes student registration, application
-							submissions, mentor approvals and administrative workflows,
-							connecting students, mentors and administrators through a
-							centralized system. Developed to support multiple colleges and
-							large-scale student participation, it replaces manual processes
-							with a structured, scalable digital workflow.
-						</p>
-						<div class="flex flex-wrap gap-2 mb-8">
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Python</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Django</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>PostgreSQL</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>JavaScript</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>HTML &amp; CSS</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Docker</span
-							>
-						</div>
-						<a
-							href="https://yuwagita.in"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center gap-3 px-6 py-3 bg-brand-red text-white text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-300 hover-trigger"
-						>
-							Visit Live Website
-							<i class="fa-solid fa-arrow-up-right-from-square"></i>
-						</a>
-					</div>
-					<div class="md:col-span-7 relative">
-						<div
-							class="absolute -inset-4 bg-brand-red/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
-						></div>
-						<div
-							class="bg-brand-gray border border-white/10 aspect-video rounded-sm overflow-hidden relative group-hover:border-brand-red/50 transition-colors"
-						>
-							<div
-								class="slideshow-container absolute inset-0 w-full h-full bg-zinc-900"
-							>
-								<img
-									src="yuwagita.png"
-									class="slide-image active"
-									alt="YuwaGita Portal"
-								/>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Project 2: LICENSE PLATE RECOGNITION (Updated Images L1-L6) -->
-				<div
-					class="project-item group relative grid md:grid-cols-12 gap-8 items-center"
-				>
-					<div class="md:col-span-7 order-2 md:order-1 relative">
-						<div
-							class="absolute -inset-4 bg-brand-red/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
-						></div>
-						<div
-							class="bg-brand-gray border border-white/10 aspect-video rounded-sm overflow-hidden relative"
-						>
-							<!-- Slideshow Container -->
-							<div
-								class="slideshow-container absolute inset-0 w-full h-full bg-zinc-900"
-							>
-								<!-- NOTE: Ensure files are named L1.jpg, L2.jpg etc exactly (case sensitive) -->
-								<img src="L1.png" class="slide-image active" alt="LPR Scan 1" />
-								<img src="L2.png" class="slide-image" alt="LPR Scan 2" />
-								<img src="L3.png" class="slide-image" alt="LPR Scan 3" />
-								<img src="L4.png" class="slide-image" alt="LPR Scan 4" />
-								<img src="L5.png" class="slide-image" alt="LPR Scan 5" />
-								<img src="L6.png" class="slide-image" alt="LPR Scan 6" />
-							</div>
-
-							<!-- Scan line effect overlay -->
-							<div
-								class="absolute inset-0 flex items-center justify-center pointer-events-none z-20"
-							>
-								<div
-									class="absolute top-0 left-0 w-full h-1 bg-brand-red/50 shadow-[0_0_20px_rgba(220,0,0,0.8)] animate-[scan_2s_ease-in-out_infinite] opacity-0 group-hover:opacity-100"
-								></div>
-							</div>
-						</div>
-					</div>
-					<div class="md:col-span-5 order-1 md:order-2">
-						<span
-							class="text-brand-red font-bold tracking-widest text-xs uppercase mb-2 block"
-							>02 / Computer Vision</span
-						>
-						<h3
-							class="text-3xl md:text-4xl font-display font-bold mb-6 group-hover:text-brand-red transition-colors"
-						>
-							License Plate Recognition
-						</h3>
-						<p class="text-gray-400 mb-6 leading-relaxed">
-							A real-time system built with YOLOv8 and OCR. Features live webcam
-							scanning, history tracking, and a memo system wrapped in a
-							GSAP-enhanced modern UI.
-						</p>
-						<div class="flex flex-wrap gap-2 mb-8">
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>YOLOv8</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>OCR</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Flask</span
-							>
-						</div>
-						<a
-							href="https://github.com/hsk081004/License-Plate-Recognition-System"
-							target="_blank"
-						>
-							<button
-								class="flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-brand-red transition-colors hover-trigger"
-							>
-								View Details <i class="fa-solid fa-arrow-right"></i></button
-						></a>
-					</div>
-				</div>
-
-				<!-- Project 3: TRIBAL ASSISTANCE PORTAL (Updated Images T1-T5) -->
-				<div
-					class="project-item group relative grid md:grid-cols-12 gap-8 items-center"
-				>
-					<div class="md:col-span-5 relative z-10">
-						<span
-							class="text-brand-red font-bold tracking-widest text-xs uppercase mb-2 block"
-							>03 / SSIP'23 Finalist</span
-						>
-						<h3
-							class="text-3xl md:text-4xl font-display font-bold mb-6 group-hover:text-brand-red transition-colors"
-						>
-							Tribal Assistance Portal
-						</h3>
-						<p class="text-gray-400 mb-6 leading-relaxed">
-							Speech-enabled web portal simplifying government scheme access for
-							tribal citizens. Includes admin verification dashboards and
-							automated email notifications.
-						</p>
-						<div class="flex flex-wrap gap-2 mb-8">
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>React</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Speech API</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Node</span
-							>
-						</div>
-						<a
-							href="https://github.com/hsk081004/Tribal-Assistance-Portal"
-							target="_blank"
-						>
-							<button
-								class="flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-brand-red transition-colors hover-trigger"
-							>
-								View Details <i class="fa-solid fa-arrow-right"></i></button
-						></a>
-					</div>
-					<div class="md:col-span-7 relative">
-						<div
-							class="bg-brand-gray border border-white/10 aspect-video rounded-sm overflow-hidden relative group-hover:border-brand-red/30 transition-colors"
-						>
-							<!-- Slideshow Container -->
-							<div
-								class="slideshow-container absolute inset-0 w-full h-full bg-zinc-900"
-							>
-								<img
-									src="T1.jpg"
-									class="slide-image active"
-									alt="Tribal Portal 1"
-								/>
-								<img src="T2.jpg" class="slide-image" alt="Tribal Portal 2" />
-								<img src="T3.jpg" class="slide-image" alt="Tribal Portal 3" />
-								<img src="T4.jpg" class="slide-image" alt="Tribal Portal 4" />
-								<img src="T5.jpg" class="slide-image" alt="Tribal Portal 5" />
-							</div>
-
-							<!-- Fallback Icon if images fail to load or for style -->
-							<div
-								class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none z-20"
-							>
-								<div
-									class="text-center opacity-0 group-hover:opacity-0 transition-opacity"
-								>
-									<!-- Hidden initially to show slides, can be adjusted -->
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Project 4: MOVIE RECOMMENDER (Updated Image M2) -->
-				<div
-					class="project-item group relative grid md:grid-cols-12 gap-8 items-center"
-				>
-					<div class="md:col-span-7 order-2 md:order-1">
-						<div
-							class="bg-brand-gray border border-white/10 aspect-video rounded-sm overflow-hidden relative group-hover:border-brand-red/30 transition-colors"
-						>
-							<!-- Slideshow Container (Even with 1 image, structure kept for consistency) -->
-							<div
-								class="slideshow-container absolute inset-0 w-full h-full bg-zinc-900"
-							>
-								<img
-									src="M2.png"
-									class="slide-image active"
-									alt="Movie Recommender Dashboard"
-								/>
-							</div>
-
-							<!-- Fallback Icon if images fail to load or for style -->
-							<div
-								class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none z-20"
-							>
-								<div
-									class="text-center opacity-0 group-hover:opacity-0 transition-opacity"
-								>
-									<!-- Hidden initially to show slides, can be adjusted -->
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="md:col-span-5 order-1 md:order-2">
-						<span
-							class="text-brand-red font-bold tracking-widest text-xs uppercase mb-2 block"
-							>04 / Machine Learning</span
-						>
-						<h3
-							class="text-3xl md:text-4xl font-display font-bold mb-6 group-hover:text-brand-red transition-colors"
-						>
-							Movie Recommender
-						</h3>
-						<p class="text-gray-400 mb-6 leading-relaxed">
-							Content-based filtering system analyzing genres and user
-							preferences to suggest movies. Features a clean, interactive
-							frontend for browsing results.
-						</p>
-						<div class="flex flex-wrap gap-2 mb-8">
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Python</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Scikit-learn</span
-							>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-								>Streamlit</span
-							>
-						</div>
-						<a
-							href="https://github.com/hsk081004/movie-recommender"
-							target="_blank"
-						>
-							<button
-								class="flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-brand-red transition-colors hover-trigger"
-							>
-								View Details <i class="fa-solid fa-arrow-right"></i></button
-						></a>
-					</div>
-
-					<!-- Project 5: HR Analytics & Employee Attrition Prediction -->
-				</div>
-				<div
-					class="project-item group relative grid md:grid-cols-12 gap-8 items-center"
-				>
-					<div class="md:col-span-5 relative z-10">
-						<span
-							class="text-brand-red font-bold tracking-widest text-xs uppercase mb-2 block"
-						>
-							05 / Data Science
-						</span>
-						<h3
-							class="text-3xl md:text-4xl font-display font-bold mb-6 group-hover:text-brand-red transition-colors"
-						>
-							EchoHR: Attrition AI
-						</h3>
-						<p class="text-gray-400 mb-6 leading-relaxed">
-							An advanced B.E. IT final year project using Random Forest
-							classifiers to predict employee turnover. Features a full
-							risk-assessment dashboard, executive insights, and RBAC security.
-						</p>
-
-						<div class="flex flex-wrap gap-2 mb-8">
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-							>
-								Flask
-							</span>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-							>
-								Scikit-learn
-							</span>
-							<span
-								class="px-3 py-1 border border-white/20 text-xs uppercase tracking-wider text-gray-300"
-							>
-								SQLite
-							</span>
-						</div>
-
-						<a href="https://github.com/hsk081004/EchoHR" target="_blank">
-							<button
-								class="flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-brand-red transition-colors hover-trigger"
-							>
-								View Details <i class="fa-solid fa-arrow-right"></i>
-							</button>
-						</a>
-					</div>
-
-					<div class="md:col-span-7 relative">
-						<div
-							class="bg-brand-gray border border-white/10 aspect-video rounded-sm overflow-hidden relative group-hover:border-brand-red/30 transition-colors"
-						>
-							<div
-								class="slideshow-container absolute inset-0 w-full h-full bg-zinc-900"
-							>
-								<img
-									src="HR1.png"
-									class="slide-image active"
-									alt="HR Dashboard 1"
-								/>
-								<img src="HR2.png" class="slide-image" alt="HR Dashboard 2" />
-								<img src="HR3.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR4.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR5.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR6.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR7.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR8.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR9.png" class="slide-image" alt="HR Dashboard 3" />
-								<img src="HR10.png" class="slide-image" alt="HR Dashboard 3" />
-							</div
-
-							<div
-								class="absolute inset-0 flex items-center justify-center pointer-events-none z-20"
-							>
-								<div
-									class="absolute top-0 left-0 w-full h-1 bg-brand-red/50 shadow-[0_0_20px_rgba(220,0,0,0.8)] animate-[scan_2s_ease-in-out_infinite] opacity-0 group-hover:opacity-100"
-								></div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- ACHIEVEMENTS STRIP -->
-		<section
-			class="py-20 border-y border-white/10 bg-brand-gray overflow-hidden"
-		>
-			<div
-				class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center"
-			>
-				<div>
-					<h2 class="text-3xl font-display font-bold uppercase mb-8">
-						Recognitions
-					</h2>
-					<div class="space-y-6">
-						<div class="achievement-item border-l-2 border-brand-red pl-6 py-2">
-							<h4 class="text-xl font-bold">SSIP Hackathon 2023</h4>
-							<p
-								class="text-brand-red text-sm uppercase tracking-wider font-bold mb-1"
-							>
-								Finalist
-							</p>
-							<p class="text-gray-400 text-sm">
-								Selected among top teams for scalable Natural Farming
-								Marketplace.
-							</p>
-						</div>
-						<div
-							class="achievement-item border-l-2 border-gray-700 pl-6 py-2 hover:border-brand-red transition-colors duration-300"
-						>
-							<h4 class="text-xl font-bold">NPTEL Certification</h4>
-							<p
-								class="text-brand-red text-sm uppercase tracking-wider font-bold mb-1"
-							>
-								Data Science
-							</p>
-							<p class="text-gray-400 text-sm">
-								Python for Data Science, NumPy, Data Visualization.
-							</p>
-						</div>
-					</div>
-				</div>
-
-				<div
-					class="relative h-auto aspect-[7/5] bg-black border border-white/5 overflow-hidden group"
-				>
-					<div
-						class="absolute top-4 left-4 w-4 h-4 border-t border-l border-brand-red z-10"
-					></div>
-					<div
-						class="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-brand-red z-10"
-					></div>
-
-					<!-- Certificate Image -->
-					<img
-						src="SSIP_Certificate.png"
-						class="absolute inset-0 w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700"
-						alt="Hackathon Certificate"
-					/>
-
-					<!-- Optional Gradient like profile -->
-					<div
-						class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-0 transition-opacity duration-500"
-					></div>
-
-					<!-- Label -->
-					<div class="absolute bottom-4 left-6 z-10">
-						<span
-							class="text-white font-display uppercase tracking-widest text-sm opacity-100 group-hover:opacity-0 transition-opacity duration-300"
-							>Certificate of Achievement</span
-						>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- CONTACT SECTION -->
-		<section
-			id="contact"
-			class="min-h-screen flex items-center justify-center relative py-20 px-6"
-		>
-			<div class="absolute inset-0 bg-brand-black z-[-1]"></div>
-			<!-- Gradient Background -->
-			<div
-				class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-brand-red/10 to-transparent"
-			></div>
-
-			<div class="relative z-10 text-center max-w-4xl mx-auto">
-				<span
-					class="text-brand-red font-bold tracking-[0.5em] text-sm uppercase block mb-6"
-					>Connect</span
-				>
-				<h2
-					class="text-6xl md:text-9xl font-display font-bold uppercase mb-12 tracking-tight"
-				>
-					Let's
-					<span
-						class="text-outline hover:text-white transition-all duration-500 cursor-default"
-						>Build</span
-					>
-				</h2>
-
-				<div
-					class="relative z-10 flex flex-col md:flex-row justify-center gap-8 mb-16"
-				>
-					<a
-						href="mailto:harshkadikar@gmail.com"
-						class="group flex items-center gap-4 bg-white text-black px-8 py-4 font-bold uppercase tracking-wider hover:bg-brand-red hover:text-white transition-all duration-300 hover-trigger"
-					>
-						<i class="fa-solid fa-envelope"></i> Email Me
-					</a>
-					<a
-						href="https://linkedin.com/in/HarshKadikar"
-						target="_blank"
-						class="flex items-center gap-4 border border-white/20 px-8 py-4 font-bold uppercase tracking-wider hover:bg-white/10 hover-trigger"
-					>
-						<i class="fa-brands fa-linkedin-in"></i> LinkedIn
-					</a>
-					<a
-						href="https://github.com/hsk081004"
-						target="_blank"
-						class="flex items-center gap-4 border border-white/20 px-8 py-4 font-bold uppercase tracking-wider hover:bg-white/10 hover-trigger"
-					>
-						<i class="fa-brands fa-github"></i> GitHub
-					</a>
-					<a
-						href="https://instagram.com/harshkadikar"
-						target="_blank"
-						class="flex items-center gap-4 border border-white/20 px-8 py-4 font-bold uppercase tracking-wider hover:bg-white/10 hover-trigger"
-					>
-						<i class="fa-brands fa-instagram"></i> Instagram
-					</a>
-				</div>
-
-				<footer class="text-gray-500 text-sm tracking-widest uppercase">
-					&copy; 2024 Harsh Kadikar. All Rights Reserved.
-				</footer>
-			</div>
-		</section>
-
-		<script>
-			// Register GSAP Plugins
-			gsap.registerPlugin(ScrollTrigger);
-
-			// --- CUSTOM CURSOR ---
-			const cursor = document.getElementById('cursor');
-			const hoverTriggers = document.querySelectorAll('.hover-trigger');
-
-			document.addEventListener('mousemove', (e) => {
-				cursor.style.left = e.clientX + 'px';
-				cursor.style.top = e.clientY + 'px';
-			});
-
-			hoverTriggers.forEach((link) => {
-				link.addEventListener('mouseenter', () =>
-					cursor.classList.add('hovered'),
-				);
-				link.addEventListener('mouseleave', () =>
-					cursor.classList.remove('hovered'),
-				);
-			});
-
-			// --- PRELOADER SEQUENCE ---
-			function startSite() {
-				// Show body content
-				document.body.style.visibility = 'visible';
-
-				const loadTl = gsap.timeline({
+		});
+	}
+
+	if ('IntersectionObserver' in window) {
+		const links = $('.links a[href^="#"]');
+		const io = new IntersectionObserver(es => es.forEach(e => {
+			if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+		}), { rootMargin: '-40% 0px -50% 0px' });
+		['about', 'skills', 'projects', 'recognitions', 'contact'].forEach(id => {
+			const el = document.getElementById(id);
+			if (el) io.observe(el);
+		});
+		/* slideshows run only while visible */
+		$('.media').forEach(m => {
+			const s = $('img', m); if (s.length < 2) return;
+			let i = 0, t;
+			const go = () => { s[i].classList.remove('on'); i = (i + 1) % s.length; s[i].classList.add('on'); };
+			new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting && !rm) t = setInterval(go, 3200); }, { threshold: .3 }).observe(m);
+		});
+	}
+
+	/* fail-safe: no GSAP => content simply shows */
+	if (!window.gsap || !window.ScrollTrigger) { hidePre(); return; }
+	gsap.registerPlugin(ScrollTrigger);
+	if (rm) { hidePre(); return; }
+	const hardCap = setTimeout(hidePre, 7200);
+
+	$('.rv').forEach(el => gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 89%', once: true } }));
+	$('.media, .pt, .cert').forEach(el => gsap.fromTo(el, { clipPath: 'inset(10% 0 10% 0)', opacity: .25 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1.0, ease: 'power3.inOut', clearProps: 'clipPath,opacity', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
+	$('.pc').forEach(el => gsap.fromTo(el.children, { y: 22, opacity: 0 }, { y: 0, opacity: 1, stagger: .07, duration: .72, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
+	gsap.fromTo('.sk-box', { y: 32, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .72, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.skill-matrix', start: 'top 84%', once: true } });
+	gsap.fromTo('.cap', { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: .06, duration: .6, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.fl-caps', start: 'top 88%', once: true } });
+	gsap.fromTo('.pillar', { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .68, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pillars', start: 'top 86%', once: true } });
+
+	gsap.matchMedia().add('(min-width:901px)', () => {
+		$('.pm').forEach(c => gsap.fromTo(c, { y: 20 }, { y: -20, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }));
+		gsap.to('.pt img', { yPercent: 5, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.pt', start: 'top bottom', end: 'bottom top', scrub: true } });
+		gsap.to('.hero-wm', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+		gsap.to('.hero-frame img', { yPercent: 8, scale: 1.07, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+		gsap.to('.hero-mat', { y: 28, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+		gsap.to('.hero-type', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+	});
+	/* desktop pointer effects */
+	if (fine) {
+		const cur = document.getElementById('cur');
+		const mx = gsap.quickTo(cur, 'x', { duration: .25, ease: 'power3' }), my = gsap.quickTo(cur, 'y', { duration: .25, ease: 'power3' });
+		addEventListener('mousemove', e => { cur.style.opacity = 1; mx(e.clientX); my(e.clientY); }, { passive: true });
+		document.addEventListener('mouseleave', () => cur.style.opacity = 0);
+		document.addEventListener('mouseover', e => cur.classList.toggle('h', !!e.target.closest('a,button')));
+		$('.mag').forEach(b => {
+			const x = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
+			b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .25); });
+			b.addEventListener('mouseleave', () => { x(0); y(0); });
+		});
+	}
+
+	/* cinematic moncy.dev-inspired loader -> obsidian portal -> hero choreography */
+	const splitWord = el => {
+		if (!el) return [];
+		const caret = el.querySelector('.pre-caret');
+		const text = el.textContent.trim();
+		el.innerHTML = Array.from(text).map(c => c === ' ' ? '<span class="pre-ch">&nbsp;</span>' : `<span class="pre-ch">${c}</span>`).join('');
+		if (caret) el.appendChild(caret);
+		return [...el.querySelectorAll('.pre-ch')];
+	};
+
+	const pill = document.querySelector('.pre-pill');
+	if (fine && pill) {
+		pre.addEventListener('mousemove', e => {
+			const r = pill.getBoundingClientRect();
+			const x = ((e.clientX - r.left) / r.width) * 100;
+			const y = ((e.clientY - r.top) / r.height) * 100;
+			pre.style.setProperty('--mx', `${x}%`);
+			pre.style.setProperty('--my', `${y}%`);
+		}, { passive: true });
+	}
+
+	/* Subtle desktop pointer parallax on hero artwork */
+	if (fine) {
+		const heroEl = document.querySelector('.hero');
+		const heroArt = document.querySelector('.hero-art');
+		const heroMat = document.querySelector('.hero-mat');
+		if (heroEl && heroArt && heroMat) {
+			const ax = gsap.quickTo(heroArt, 'x', { duration: .55, ease: 'power3.out' });
+			const ay = gsap.quickTo(heroArt, 'y', { duration: .55, ease: 'power3.out' });
+			const mx2 = gsap.quickTo(heroMat, 'x', { duration: .7, ease: 'power3.out' });
+			const my2 = gsap.quickTo(heroMat, 'y', { duration: .7, ease: 'power3.out' });
+			heroEl.addEventListener('mousemove', e => {
+				const r = heroEl.getBoundingClientRect();
+				const nx = (e.clientX - r.left) / r.width - 0.5;
+				const ny = (e.clientY - r.top) / r.height - 0.5;
+				ax(nx * 10); ay(ny * 8);
+				mx2(-nx * 12); my2(-ny * 10);
+			}, { passive: true });
+			heroEl.addEventListener('mouseleave', () => { ax(0); ay(0); mx2(0); my2(0); });
+		}
+	}
+
+	const splitHeroLine = el => {
+		if (!el || el.dataset.splitHero) return [];
+		el.dataset.splitHero = 'true';
+		const dot = el.querySelector('.dot');
+		const dotHtml = dot ? dot.outerHTML : '';
+		const raw = (dot ? el.textContent.slice(0, -dot.textContent.length) : el.textContent).trim();
+		el.innerHTML = Array.from(raw).map(c => `<span class="ch-wrap"><span class="ch">${c === ' ' ? '&nbsp;' : c}</span></span>`).join('')
+			+ (dotHtml ? `<span class="ch-wrap"><span class="ch">${dotHtml}</span></span>` : '');
+		return [...el.querySelectorAll('.ch')];
+	};
+
+	const hero = () => {
+		const chars = $('[data-hero-split="true"]').flatMap(splitHeroLine);
+		return gsap.timeline({ defaults: { ease: 'power4.out' } })
+			.fromTo('.hero-red-band', { scaleY: 0 }, { scaleY: 1, transformOrigin: 'top', duration: .85, ease: 'power4.inOut', clearProps: 'transform' }, 0)
+			.fromTo('.logo,.links>*,#mb', { y: -14, opacity: 0 }, { y: 0, opacity: 1, stagger: .045, duration: .55, clearProps: 'transform,opacity' }, .08)
+			.fromTo('.hero-meta-bar,.hero-kicker', { y: 12, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .55, clearProps: 'transform,opacity' }, .16)
+			.fromTo(chars, { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: .028, duration: .85, clearProps: 'transform,opacity' }, .18)
+			.fromTo('.hero-mat', { x: 24, y: 24, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .75, ease: 'power3.out', clearProps: 'transform,opacity' }, .28)
+			.fromTo('.hero-frame', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .95, ease: 'power4.inOut', clearProps: 'clipPath' }, .26)
+			.fromTo('.hero-frame img', { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform' }, .28)
+			.fromTo('.hero-plate', { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: .55, ease: 'power3.out', clearProps: 'transform,opacity' }, .62)
+			.fromTo('.hero-foot > *', { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: .07, duration: .6, clearProps: 'transform,opacity' }, .48);
+	};
+
+	const w1Chars = splitWord(document.querySelector('.pre-w1'));
+	const w2El = document.querySelector('.pre-w2');
+	const w3Chars = splitWord(document.querySelector('.pre-w3'));
+	const w3Caret = document.querySelector('.pre-caret');
+	const portal = document.querySelector('.pre-portal-bg');
+	const portalScale = Math.ceil((Math.hypot(window.innerWidth, window.innerHeight) * 1.15) / 50);
+
+	// Establish clean initial states before playback
+	gsap.set([w2El, '.pre-w3'], { opacity: 0 });
+	gsap.set(w1Chars, { yPercent: 120, opacity: 0 });
+	gsap.set(w3Chars, { yPercent: 120, opacity: 0 });
+	if (w3Caret) gsap.set(w3Caret, { scaleY: 0, opacity: 0 });
+
+	// Non-blocking font readiness race so slow networks never stall the loader
+	const fontsReady = document.fonts && document.fonts.ready
+		? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))])
+		: Promise.resolve();
+
+	const speed = isMobile ? 0.85 : 1;
+	const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+	// Phase 1: Stage & composition establishment (solid pill immediately legible)
+	introTl
+		.from('.pre-hdr,.pre-sub', { opacity: 0, y: 10, duration: .38 * speed, stagger: .05 })
+		.from('.pre-pill', { scale: .86, duration: .46 * speed, ease: 'power4.out' }, 0)
+		// Phase 2: Coordinated masked typography inside the obsidian pill
+		.to(w1Chars, { yPercent: 0, opacity: 1, stagger: .02 * speed, duration: .36 * speed, ease: 'power4.out' }, .14 * speed)
+		.to('.pre-rim', { scaleX: .36, duration: .42 * speed, ease: 'power2.inOut' }, .14 * speed)
+		.to(w1Chars, { yPercent: -120, opacity: 0, stagger: .012 * speed, duration: .25 * speed, ease: 'power3.in' }, `+=${.22 * speed}`)
+		.set(w2El, { opacity: 1 })
+		.fromTo(w2El, { yPercent: 112, letterSpacing: '.34em', opacity: 0 }, { yPercent: 0, letterSpacing: isMobile ? '.18em' : '.22em', opacity: 1, duration: .42 * speed, ease: 'power4.out' })
+		.to('.pre-rim', { scaleX: .74, duration: .38 * speed, ease: 'power2.inOut' }, '<')
+		.to(w2El, { yPercent: -115, opacity: 0, duration: .26 * speed, ease: 'power3.in' }, `+=${.26 * speed}`)
+		.set('.pre-w3', { opacity: 1 })
+		.to(w3Chars, { yPercent: 0, opacity: 1, stagger: .025 * speed, duration: .38 * speed, ease: 'power4.out' })
+		.to(w3Caret || {}, { scaleY: 1, opacity: 1, duration: .18 * speed }, '-=.18')
+		.to('.pre-rim', { scaleX: 1, duration: .35 * speed, ease: 'power2.out' }, '<')
+		.add(() => {
+			fontsReady.then(() => {
+				if (preClosed) return;
+				// Phase 3: Cinematic obsidian portal expansion into the #070707 homepage
+				const exitTl = gsap.timeline({
 					onComplete: () => {
-						// Start HERO Animations only after loader finishes
-						initHeroAnimations();
-						// Start Slideshows
-						initSlideshows();
+						clearTimeout(hardCap);
+						hidePre();
 					},
 				});
-
-				// 1. Progress Bar Fills
-				loadTl
-					.to('.loader-progress', {
-						scaleX: 1,
-						duration: 1.5,
-						ease: 'power2.inOut',
-					})
-					// 2. Logo Glitch/Pulse
-					.to('.loader-logo-glitch', {
-						opacity: 0.8,
-						duration: 0.1,
-						yoyo: true,
-						repeat: 3,
-					})
-					// 3. Fade out Loader Content
-					.to('.loader-content', {
-						opacity: 0,
-						y: -50,
-						duration: 0.5,
-						ease: 'power2.in',
-					})
-					// 4. Split Curtains (Opposite Move)
-					.to(
-						'.loader-panel-left',
-						{
-							xPercent: -100,
-							duration: 1.2,
-							ease: 'power4.inOut',
-						},
-						'split',
-					)
-					.to(
-						'.loader-panel-right',
-						{
-							xPercent: 100,
-							duration: 1.2,
-							ease: 'power4.inOut',
-						},
-						'split',
-					)
-					// Remove from DOM pointer events
-					.set('#preloader', {
-						pointerEvents: 'none',
-					});
-			}
-
-			// --- HERO ANIMATIONS (Called after loader) ---
-			function initHeroAnimations() {
-				const tl = gsap.timeline();
-
-				// Reveal Navigation
-				tl.to('.nav-item', {
-					opacity: 1,
-					duration: 0.8,
-				})
-					// Reveal Text
-					.to(
-						'.hero-subtitle',
-						{
-							y: 0,
-							duration: 1,
-							ease: 'power4.out',
-						},
-						'-=0.4',
-					)
-					.to(
-						'.hero-title',
-						{
-							y: 0, // Reset transform
-							opacity: 1,
-							duration: 1.2,
-							ease: 'power3.out',
-						},
-						'-=0.8',
-					)
-					.to(
-						'.hero-cta',
-						{
-							opacity: 1,
-							y: 0,
-							duration: 0.8,
-						},
-						'-=0.4',
-					)
-					.to(
-						'.hero-scroll',
-						{
-							opacity: 1,
-							duration: 1,
-						},
-						'-=0.6',
-					);
-			}
-
-			// --- MARQUEE ANIMATION ---
-			gsap.to('.marquee-content', {
-				xPercent: -50,
-				ease: 'none',
-				duration: 20,
-				repeat: -1,
+				exitTl
+					.to('.pre-pill-core .pre-word,.pre-rim,.pre-pill-glow', { opacity: 0, y: 14, duration: .26, ease: 'power2.in' })
+					.to('.pre-hdr,.pre-sub,.pre-mq', { opacity: 0, y: -12, duration: .34, ease: 'power2.in' }, '<')
+					.to(pill, { scale: 1.05, duration: .18, ease: 'power2.out' }, 0)
+					.to(portal, { scale: portalScale, duration: .72, ease: 'power4.inOut' }, .14)
+					.add(() => {
+						// Restore scrolling and reveal hero seamlessly as the portal completes
+						lockScroll(false);
+						hero();
+					}, .66)
+					.to('#pre', { opacity: 0, duration: .32, ease: 'power2.out' }, .74);
 			});
+		}, `+=${.28 * speed}`);
 
-			// --- SCROLL REVEALS ---
-
-			// About Headers
-			gsap.utils.toArray('.reveal-header').forEach((header) => {
-				gsap.from(header, {
-					scrollTrigger: {
-						trigger: header,
-						start: 'top 80%',
-						toggleActions: 'play none none reverse',
-					},
-					y: 50,
-					opacity: 0,
-					duration: 0.8,
-					ease: 'power3.out',
-				});
-			});
-
-			// About Text Stagger
-			gsap.from('.reveal-text-block p', {
-				scrollTrigger: {
-					trigger: '.reveal-text-block',
-					start: 'top 80%',
-				},
-				y: 30,
-				opacity: 0,
-				stagger: 0.2,
-				duration: 0.8,
-			});
-
-			// Skills Cards Stagger
-			gsap.from('.skill-card', {
-				scrollTrigger: {
-					trigger: '#skills',
-					start: 'top 70%',
-				},
-				y: 50,
-				opacity: 0,
-				stagger: 0.1,
-				duration: 0.6,
-				ease: 'back.out(1.7)',
-			});
-
-			// Project Items Reveal
-			gsap.utils.toArray('.project-item').forEach((item, i) => {
-				gsap.from(item, {
-					scrollTrigger: {
-						trigger: item,
-						start: 'top 80%',
-					},
-					y: 100,
-					opacity: 0,
-					duration: 1,
-					ease: 'power4.out',
-				});
-			});
-
-			// Achievement Items
-			gsap.from('.achievement-item', {
-				scrollTrigger: {
-					trigger: '.achievement-item',
-					start: 'top 85%',
-				},
-				x: -50,
-				opacity: 0,
-				stagger: 0.2,
-				duration: 0.8,
-			});
-
-			// --- BACKGROUND CANVAS (Computer Vision / Network Effect) ---
-			const canvas = document.getElementById('hero-canvas');
-			const ctx = canvas.getContext('2d');
-
-			let width, height;
-			let particles = [];
-
-			function resize() {
-				width = canvas.width = window.innerWidth;
-				height = canvas.height = window.innerHeight;
-			}
-
-			class Particle {
-				constructor() {
-					this.x = Math.random() * width;
-					this.y = Math.random() * height;
-					this.vx = (Math.random() - 0.5) * 0.5;
-					this.vy = (Math.random() - 0.5) * 0.5;
-					this.size = Math.random() * 2;
-				}
-
-				update() {
-					this.x += this.vx;
-					this.y += this.vy;
-
-					if (this.x < 0 || this.x > width) this.vx *= -1;
-					if (this.y < 0 || this.y > height) this.vy *= -1;
-				}
-
-				draw() {
-					ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-					ctx.beginPath();
-					ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-					ctx.fill();
-				}
-			}
-
-			function initParticles() {
-				particles = [];
-				for (let i = 0; i < 50; i++) {
-					particles.push(new Particle());
-				}
-			}
-
-			function animate() {
-				ctx.clearRect(0, 0, width, height);
-
-				particles.forEach((p, index) => {
-					p.update();
-					p.draw();
-
-					// Draw connections
-					for (let j = index + 1; j < particles.length; j++) {
-						const p2 = particles[j];
-						const dx = p.x - p2.x;
-						const dy = p.y - p2.y;
-						const dist = Math.sqrt(dx * dx + dy * dy);
-
-						if (dist < 150) {
-							ctx.strokeStyle = `rgba(220, 0, 0, ${0.15 - dist / 1000})`; // Subtle red connections
-							ctx.lineWidth = 1;
-							ctx.beginPath();
-							ctx.moveTo(p.x, p.y);
-							ctx.lineTo(p2.x, p2.y);
-							ctx.stroke();
-						}
-					}
-				});
-
-				requestAnimationFrame(animate);
-			}
-
-			// --- SLIDESHOW LOGIC ---
-			function initSlideshows() {
-				const slideshows = document.querySelectorAll('.slideshow-container');
-				slideshows.forEach((container) => {
-					const slides = container.querySelectorAll('.slide-image');
-					if (slides.length < 2) return;
-
-					let current = 0;
-
-					// Initial set up
-					gsap.set(slides[0], { opacity: 1, zIndex: 2 });
-					// Ensure others are hidden
-					for (let i = 1; i < slides.length; i++) {
-						gsap.set(slides[i], { opacity: 0, zIndex: 1 });
-					}
-
-					setInterval(() => {
-						const next = (current + 1) % slides.length;
-
-						// Bring next to top
-						gsap.set(slides[next], { zIndex: 2 });
-						gsap.set(slides[current], { zIndex: 1 }); // Demote current
-
-						gsap.to(slides[current], { opacity: 0, duration: 1.5 });
-						gsap.fromTo(
-							slides[next],
-							{ opacity: 0 },
-							{ opacity: 1, duration: 1.5 },
-						);
-
-						current = next;
-					}, 3000); // 3 seconds per slide
-				});
-			}
-
-			window.addEventListener('resize', () => {
-				resize();
-				initParticles();
-			});
-
-			// Navbar Scroll Effect
-			window.addEventListener('scroll', () => {
-				const nav = document.querySelector('nav');
-				if (window.scrollY > 50) {
-					nav.classList.add('nav-scrolled');
-					nav.classList.remove('mix-blend-difference');
-				} else {
-					nav.classList.remove('nav-scrolled');
-					nav.classList.add('mix-blend-difference');
-				}
-			});
-
-			// --- MOBILE MENU LOGIC ---
-			const mobileBtn = document.getElementById('mobile-toggle');
-			const mobileMenu = document.getElementById('mobile-menu');
-			const mobileClose = document.getElementById('mobile-close');
-			const mobileLinks = document.querySelectorAll('.mobile-link');
-
-			function openMobileMenu() {
-				gsap.to(mobileMenu, {
-					opacity: 1,
-					pointerEvents: 'all',
-					duration: 0.5,
-					ease: 'power2.out',
-				});
-				gsap.from(mobileLinks, {
-					y: 50,
-					opacity: 0,
-					stagger: 0.1,
-					duration: 0.5,
-					delay: 0.2,
-					ease: 'power2.out',
-				});
-			}
-
-			function closeMobileMenu() {
-				gsap.to(mobileMenu, {
-					opacity: 0,
-					pointerEvents: 'none',
-					duration: 0.5,
-					ease: 'power2.in',
-				});
-			}
-
-			mobileBtn.addEventListener('click', openMobileMenu);
-			mobileClose.addEventListener('click', closeMobileMenu);
-			mobileLinks.forEach((link) =>
-				link.addEventListener('click', closeMobileMenu),
-			);
-
-			// Start everything on load
-			window.onload = () => {
-				resize();
-				initParticles();
-				animate();
-				startSite(); // Start the loading sequence
-			};
-		</script>
-	</body>
+	document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+});
+</script>
+</body>
 </html>
